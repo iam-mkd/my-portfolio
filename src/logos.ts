@@ -1,15 +1,21 @@
 import type * as Icons from './brand-icons'
+import camelPng from './assets/logos/camel.png'
+import cloudwatchPng from './assets/logos/cloudwatch.png'
+import devinPng from './assets/logos/devin.png'
+import oraclePng from './assets/logos/oracle.png'
+import servicenowPng from './assets/logos/servicenow.png'
 
 export type IconKey = keyof typeof Icons
 
 /**
- * A tool shown with its logo. Brands without a published logo in
- * Simple Icons (Oracle, Apache Camel, Apigee and a few others) get a
- * lettered tile instead, so nothing is drawn from memory.
+ * A tool shown with its logo: a vector mark from the generated icon set,
+ * a supplied raster logo (`img`, 64 px square in src/assets/logos), or a
+ * lettered tile for brands with neither, so nothing is drawn from memory.
  */
-export type Tool = { name: string; icon?: IconKey; mono?: string }
+export type Tool = { name: string; icon?: IconKey; mono?: string; img?: string }
 
 const t = (name: string, icon?: IconKey, mono?: string): Tool => ({ name, icon, mono })
+const img = (name: string, src: string): Tool => ({ name, img: src })
 
 export const tools = {
   java: t('Java', 'diJava'),
@@ -23,11 +29,11 @@ export const tools = {
   springData: t('Spring Data JPA', 'siSpring'),
   hibernate: t('Hibernate', 'siHibernate'),
   fastapi: t('FastAPI', 'siFastapi'),
-  camel: t('Apache Camel', undefined, 'AC'),
+  camel: img('Apache Camel', camelPng),
   kafka: t('Apache Kafka', 'siApachekafka'),
   apigee: t('Apigee', undefined, 'AG'),
   cxf: t('Apache CXF', undefined, 'CXF'),
-  oracle: t('Oracle', undefined, 'OR'),
+  oracle: img('Oracle', oraclePng),
   postgres: t('PostgreSQL', 'siPostgresql'),
   mongodb: t('MongoDB', 'siMongodb'),
   redis: t('Redis', 'diRedis'),
@@ -45,8 +51,8 @@ export const tools = {
   grafana: t('Grafana', 'siGrafana'),
   splunk: t('Splunk', 'siSplunk'),
   elastic: t('ELK', 'siElastic'),
-  cloudwatch: t('CloudWatch', undefined, 'CW'),
-  servicenow: t('ServiceNow', undefined, 'SN'),
+  cloudwatch: img('CloudWatch', cloudwatchPng),
+  servicenow: img('ServiceNow', servicenowPng),
   otel: t('OpenTelemetry', 'siOpentelemetry'),
   junit: t('JUnit 5', 'siJunit5'),
   mockito: t('Mockito', undefined, 'MO'),
@@ -59,7 +65,7 @@ export const tools = {
   pydantic: t('Pydantic', 'siPydantic'),
   claude: t('Claude Code', 'siClaude'),
   copilot: t('GitHub Copilot', 'siGithubcopilot'),
-  devin: t('Devin', undefined, 'DV'),
+  devin: img('Devin', devinPng),
 } satisfies Record<string, Tool>
 
 export const companyLogo: IconKey = 'siTcs'

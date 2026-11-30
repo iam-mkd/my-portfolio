@@ -8,6 +8,9 @@ import { useIcon } from '../useIcon'
  */
 export function Logo({ tool, size = 20 }: { tool: Tool; size?: number }) {
   const icon = useIcon(tool.icon)
+  if (tool.img) {
+    return <img className="logo" src={tool.img} width={size} height={size} alt="" decoding="async" />
+  }
   if (tool.icon && !icon) {
     // Reserve the space until the icon chunk arrives.
     return <span className="logo" style={{ width: size, height: size }} aria-hidden />
