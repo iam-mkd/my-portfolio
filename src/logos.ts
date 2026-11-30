@@ -1,33 +1,42 @@
 import type * as Icons from './brand-icons'
+import camelPng from './assets/logos/camel.png'
+import cloudwatchPng from './assets/logos/cloudwatch.png'
+import devinPng from './assets/logos/devin.png'
+import oraclePng from './assets/logos/oracle.png'
+import servicenowPng from './assets/logos/servicenow.png'
 
 export type IconKey = keyof typeof Icons
 
 /**
- * A tool shown with its logo. Brands without a published logo in
- * Simple Icons (Oracle, Apache Camel, Apigee and a few others) get a
- * lettered tile instead, so nothing is drawn from memory.
+ * A tool shown with its logo: a vector mark from the generated icon set,
+ * a supplied raster logo (`img`, 64 px square in src/assets/logos), or a
+ * lettered tile for brands with neither, so nothing is drawn from memory.
  */
-export type Tool = { name: string; icon?: IconKey; mono?: string }
+export type Tool = { name: string; icon?: IconKey; mono?: string; img?: string }
 
 const t = (name: string, icon?: IconKey, mono?: string): Tool => ({ name, icon, mono })
+const img = (name: string, src: string): Tool => ({ name, img: src })
 
 export const tools = {
-  java: t('Java', 'siOpenjdk'),
+  java: t('Java', 'diJava'),
   python: t('Python', 'siPython'),
   sql: t('SQL', undefined, 'SQL'),
+  javascript: t('JavaScript', 'siJavascript'),
+  react: t('React', 'siReact'),
   springBoot: t('Spring Boot', 'siSpringboot'),
   springCloud: t('Spring Cloud', 'siSpring'),
   springSecurity: t('Spring Security', 'siSpringsecurity'),
+  springData: t('Spring Data JPA', 'siSpring'),
   hibernate: t('Hibernate', 'siHibernate'),
   fastapi: t('FastAPI', 'siFastapi'),
-  camel: t('Apache Camel', undefined, 'AC'),
+  camel: img('Apache Camel', camelPng),
   kafka: t('Apache Kafka', 'siApachekafka'),
   apigee: t('Apigee', undefined, 'AG'),
   cxf: t('Apache CXF', undefined, 'CXF'),
-  oracle: t('Oracle', undefined, 'OR'),
+  oracle: img('Oracle', oraclePng),
   postgres: t('PostgreSQL', 'siPostgresql'),
   mongodb: t('MongoDB', 'siMongodb'),
-  redis: t('Redis', 'siRedis'),
+  redis: t('Redis', 'diRedis'),
   qdrant: t('Qdrant', 'siQdrant'),
   kubernetes: t('Kubernetes', 'siKubernetes'),
   openshift: t('OpenShift', 'siRedhatopenshift'),
@@ -37,21 +46,26 @@ export const tools = {
   harness: t('Harness', undefined, 'HN'),
   maven: t('Maven', 'siApachemaven'),
   git: t('Git', 'siGit'),
+  aws: t('AWS', 'diAws'),
   gcp: t('Google Cloud', 'siGooglecloud'),
   grafana: t('Grafana', 'siGrafana'),
   splunk: t('Splunk', 'siSplunk'),
   elastic: t('ELK', 'siElastic'),
+  cloudwatch: img('CloudWatch', cloudwatchPng),
+  servicenow: img('ServiceNow', servicenowPng),
   otel: t('OpenTelemetry', 'siOpentelemetry'),
   junit: t('JUnit 5', 'siJunit5'),
   mockito: t('Mockito', undefined, 'MO'),
   sonar: t('SonarQube', 'siSonarqubeserver'),
   snyk: t('Snyk', 'siSnyk'),
+  jwt: t('OAuth2, JWT, mTLS', 'siJsonwebtokens'),
   langchain: t('LangChain', 'siLangchain'),
   langgraph: t('LangGraph', 'siLanggraph'),
   ollama: t('Ollama', 'siOllama'),
   pydantic: t('Pydantic', 'siPydantic'),
   claude: t('Claude Code', 'siClaude'),
   copilot: t('GitHub Copilot', 'siGithubcopilot'),
+  devin: img('Devin', devinPng),
 } satisfies Record<string, Tool>
 
 export const companyLogo: IconKey = 'siTcs'
@@ -61,6 +75,8 @@ export const marquee: Tool[] = [
   tools.java,
   tools.springBoot,
   tools.kafka,
+  tools.aws,
+  tools.react,
   tools.camel,
   tools.redis,
   tools.postgres,
@@ -84,13 +100,22 @@ export const toolbox: { group: string; items: Tool[] }[] = [
   { group: 'Languages', items: [tools.java, tools.python, tools.sql] },
   {
     group: 'Backend',
-    items: [tools.springBoot, tools.springCloud, tools.springSecurity, tools.hibernate, tools.fastapi],
+    items: [
+      tools.springBoot,
+      tools.springCloud,
+      tools.springSecurity,
+      tools.springData,
+      tools.hibernate,
+      tools.fastapi,
+    ],
   },
+  { group: 'Frontend', items: [tools.react, tools.javascript] },
   { group: 'Integration', items: [tools.camel, tools.kafka, tools.apigee, tools.cxf] },
   { group: 'Data', items: [tools.oracle, tools.postgres, tools.mongodb, tools.redis, tools.qdrant] },
   {
-    group: 'Delivery',
+    group: 'Cloud and delivery',
     items: [
+      tools.aws,
       tools.kubernetes,
       tools.openshift,
       tools.docker,
@@ -102,11 +127,14 @@ export const toolbox: { group: string; items: Tool[] }[] = [
       tools.gcp,
     ],
   },
-  { group: 'Observability', items: [tools.grafana, tools.splunk, tools.elastic, tools.otel] },
-  { group: 'Quality and security', items: [tools.junit, tools.mockito, tools.sonar, tools.snyk] },
+  {
+    group: 'Observability and operations',
+    items: [tools.cloudwatch, tools.grafana, tools.splunk, tools.elastic, tools.otel, tools.servicenow],
+  },
+  { group: 'Quality and security', items: [tools.junit, tools.mockito, tools.jwt, tools.sonar, tools.snyk] },
   {
     group: 'AI tooling',
-    items: [tools.langchain, tools.langgraph, tools.ollama, tools.pydantic, tools.claude, tools.copilot],
+    items: [tools.langchain, tools.langgraph, tools.ollama, tools.pydantic, tools.claude, tools.copilot, tools.devin],
   },
 ]
 

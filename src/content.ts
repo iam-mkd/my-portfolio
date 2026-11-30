@@ -1,3 +1,6 @@
+import type { ServiceId } from './chaos'
+import type { tools as ToolMap } from './logos'
+
 /**
  * Every piece of personal content on the site lives in this file.
  * Edit here; components only render what is below.
@@ -13,16 +16,83 @@ export const profile = {
   years: '7+ years',
   location: 'Chennai, India',
   intro:
-    'Java backend developer at TCS. I build Spring Boot APIs and Apache Camel integrations, and open-source tools for testing how systems fail.',
-  availability: 'Open to senior backend roles',
+    'I’m a senior software engineer with 7+ years at TCS on Citi’s fraud, disputes and payments systems. I build backend services on AWS, integrations, React frontends and AI features that keep working when things fail.',
+  availability: 'Open to senior backend and AI engineering roles',
   rolesSought:
-    'I’m looking for senior backend or platform engineering roles: Java and Spring Boot services, integrations, and the reliability work around them. Based in Chennai, open to remote.',
+    'I’m looking for senior software engineering roles in backend, Java and AI: services, integrations, LLM features and the reliability work around them. Based in Chennai, open to remote.',
   email: 'mrinmoy03das@gmail.com',
   github: 'https://github.com/iam-mkd',
   githubUser: 'iam-mkd',
   linkedin: 'https://www.linkedin.com/in/mrinmoy-kumar-das-749a32121',
   resume: '/Mrinmoy-Kumar-Das-Resume.pdf',
 }
+
+/* ───────────────────────── What I build ───────────────────────── */
+
+export type Track = {
+  title: string
+  body: string
+  proof: { value: string; label: string }
+  tools: (keyof typeof ToolMap)[]
+  /** The simulated service whose faults this track reacts to. */
+  service: ServiceId
+}
+
+export const tracks: Track[] = [
+  {
+    title: 'Backend systems',
+    body: 'Secure Spring Boot microservices, REST and SOAP APIs, Kafka event-driven services and React frontends for Citi’s fraud, disputes and payments work.',
+    proof: { value: '21', label: 'microservices, 100% of fraud and dispute cases automated' },
+    tools: ['java', 'springBoot', 'kafka', 'react'],
+    service: 'work',
+  },
+  {
+    title: 'Reliability and platform',
+    body: 'Production that stays calm: 7 internet-facing services on AWS, JVM tuning, circuit breakers and fallbacks, and canary and blue-green releases on Kubernetes and OpenShift.',
+    proof: { value: '30+', label: 'production releases coordinated a year' },
+    tools: ['aws', 'kubernetes', 'openshift', 'jenkins'],
+    service: 'exp',
+  },
+  {
+    title: 'AI engineering',
+    body: 'Production RAG, agent evaluation and LLM tooling that is tested like any other code, with fallbacks when the model fails.',
+    proof: { value: '28 → 24', label: 'minutes per dispute call with a RAG service' },
+    tools: ['python', 'langgraph', 'qdrant', 'fastapi'],
+    service: 'ai',
+  },
+]
+
+/** Before/after bars. Widths are percentages of the larger value. */
+export const impact = [
+  {
+    value: '−48.7%',
+    label: 'memory in a production rules service',
+    before: { width: 100, label: '100%' },
+    after: { width: 51.3, label: '51.3%' },
+    note: 'Metaspace exhaustion caused about 3 restarts a month; now none.',
+  },
+  {
+    value: '−50%',
+    label: 'latency on six rule services',
+    before: { width: 100, label: 'JBoss' },
+    after: { width: 50, label: 'Boot' },
+    note: 'Moved from JBoss to Spring Boot with Kogito. 85% faster startup.',
+  },
+  {
+    value: '+42%',
+    label: 'throughput on the same services',
+    before: { width: 70.4, label: '1.00×' },
+    after: { width: 100, label: '1.42×' },
+    note: 'Async processing, lazy loading and JVM tuning.',
+  },
+  {
+    value: '28 → 24',
+    label: 'minutes per dispute call',
+    before: { width: 100, label: '28 min' },
+    after: { width: 85.7, label: '24 min' },
+    note: 'A production RAG service I built end to end, frontend included.',
+  },
+]
 
 /* ───────────────────────── Experience ───────────────────────── */
 
@@ -43,13 +113,13 @@ export const role = {
   client: 'Citigroup, US Credit Retail Services',
   location: 'Chennai',
   summary:
-    'Seven years delivering Java/Spring Boot and Python services for Citi’s fraud and dispute work, including services built from scratch.',
+    'Seven years across the full development life cycle, building secure Spring Boot microservices, REST APIs, Kafka event-driven services and React frontends for Citi’s fraud, disputes and payments work, including 7 internet-facing services on AWS.',
 }
 
 /** Résumé figures for the counters at the top of Experience. */
 export const stats = [
-  { value: 7, suffix: '+', label: 'years at TCS on Citi systems' },
   { value: 21, label: 'Spring Boot microservices built and maintained' },
+  { value: 7, label: 'internet-facing services running on AWS' },
   { value: 30, suffix: '+', label: 'production releases coordinated a year' },
   { value: 13, label: 'engineers mentored as team lead' },
 ]
@@ -79,17 +149,18 @@ export const caseStudies: CaseStudy[] = [
     system: 'Reporting for lost/stolen card and dispute cases, handled on customer calls.',
     constraint: 'These calls averaged 28 minutes each.',
     change:
-      'Built a production RAG pipeline end to end, with document chunking, embeddings in a Qdrant vector database, and retrieval and context injection to ground LLM answers, along with its frontend.',
+      'Built the entire backend of a production RAG reporting service: document chunking, embeddings in a Qdrant vector database, retrieval and context injection, and the model selection and deployment decisions. Delivered its React frontend with GitHub Copilot.',
     result: 'Average call time for these cases fell from 28 to 24 minutes.',
   },
 ]
 
 export const alsoOwned: string[] = [
-  'Moved 100% of fraud and dispute cases off manual back-office work onto application workflows, across 21 Spring Boot microservices, several built from scratch.',
-  'Coordinate 30+ production releases a year with canary, blue-green, rolling and feature-flag deployments to OpenShift through Jenkins, Harness and Tekton.',
-  'Hardened integrations with downstream banking systems (Apache Camel, CXF, Apigee) with retries, timeouts, circuit breakers and fallbacks, and Kafka events for async work.',
+  'Moved 100% of fraud and dispute cases off manual back-office work onto application workflows by designing Spring Boot REST APIs and backend services across 21 microservices, several built from scratch.',
+  'Built and run 7 internet-facing services on AWS, working across EC2, EKS, Lambda, S3 and CloudWatch, alongside Kubernetes and OpenShift.',
+  'Coordinate 30+ production releases a year with canary, blue-green, rolling and feature-flag deployments to Kubernetes and OpenShift through Jenkins, Harness and Tekton, with JUnit/Mockito test gates and ServiceNow change and incident management.',
+  'Hardened integrations with downstream banking systems (Apache Camel, CXF, Apigee, Spring Security, Spring Cloud) with retries, timeouts, circuit breakers and fallbacks, and Kafka events for event-driven processing.',
   'Mentored 13 engineers as team technical lead: reviewing and approving pull requests, setting coding standards, guiding implementation design and leading estimations in grooming.',
-  'Brought AI coding assistants into daily engineering: GitHub Copilot and Devin for analysis, coding, debugging, code review and test generation, with every generated change reviewed against internal security policy.',
+  'Brought AI coding assistants into daily engineering: enterprise-approved GitHub Copilot and Devin for code generation, refactoring, tests, debugging, root-cause analysis and code review, with output validated through peer review, automated testing and internal security policy.',
 ]
 
 export const credentials = [
