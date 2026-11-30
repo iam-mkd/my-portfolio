@@ -33,7 +33,7 @@ export const SERVICES: { id: ServiceId; name: string; route: string; ok: string;
     id: 'exp',
     name: 'Experience',
     route: '/api/experience',
-    ok: '7+ years at TCS on Citi systems: 21 microservices, 30+ releases a year.',
+    ok: '7+ years at TCS on Citi systems: 21 microservices, 7 on AWS, 30+ releases a year.',
     ms: 38,
   },
   {

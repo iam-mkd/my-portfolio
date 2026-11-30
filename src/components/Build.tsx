@@ -52,7 +52,7 @@ export function Build() {
 
       <header className="section-head section-head--sub">
         <h3 className="sub-heading">What changed, measured</h3>
-        <p className="section-note">Figures from my résumé</p>
+        <p className="section-note">Measured in production</p>
       </header>
       <ul className="impact">
         {impact.map((x, i) => (
