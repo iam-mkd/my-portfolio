@@ -4,6 +4,7 @@ import { moreProjects, profile, runweave, scoutflow } from '../content'
 import { goToSection } from '../navigate'
 import { copyText } from '../clipboard'
 import { Search } from './icons'
+import { useChaos } from '../chaos'
 
 type Command = { id: string; label: string; hint: string; run: () => void; nav?: boolean }
 
@@ -19,6 +20,7 @@ function PaletteBody({ onClose, onToggleTheme, theme }: Props) {
   const [query, setQuery] = useState('')
   const [index, setIndex] = useState(0)
   const [flash, setFlash] = useState('')
+  const chaos = useChaos()
   const inputRef = useRef<HTMLInputElement>(null)
   const returnFocus = useRef<HTMLElement | null>(null)
 
@@ -32,6 +34,14 @@ function PaletteBody({ onClose, onToggleTheme, theme }: Props) {
     })
     const projects = [runweave, scoutflow, ...moreProjects]
     return [
+      {
+        id: 'inject',
+        label: `Inject a fault: ${chaos.nextFault.label}`,
+        hint: 'Chaos test',
+        run: chaos.inject,
+      },
+      { id: 'reset', label: 'Reset all faults', hint: 'Chaos test', run: chaos.reset },
+      section('build', 'Go to what I build'),
       section('work', 'Go to selected work'),
       section('experience', 'Go to experience'),
       section('recently', 'Go to recent updates'),
@@ -58,7 +68,7 @@ function PaletteBody({ onClose, onToggleTheme, theme }: Props) {
         run: () => openTab(p.repo),
       })),
     ]
-  }, [theme, onToggleTheme])
+  }, [theme, onToggleTheme, chaos])
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase()

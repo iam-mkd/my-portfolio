@@ -5,6 +5,8 @@ import { CopyButton } from './CopyButton'
 import { RunWeaveMedia } from './RunWeaveMedia'
 import { ShortenerDiagram } from './ShortenerDiagram'
 import { ArrowUpRight } from './icons'
+import { Live } from './Live'
+import { useChaos } from '../chaos'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -146,11 +148,15 @@ function RunReport() {
 }
 
 export function Projects() {
+  const st = useChaos().services.work.st
   return (
-    <section id="work" className="section" aria-labelledby="work-title">
+    <section id="work" className="section" aria-labelledby="work-title" data-degraded={st === 'ok' ? undefined : st}>
       <header className="section-head">
         <h2 id="work-title">Selected work</h2>
-        <p className="section-note">Open source. Each shows the result first; details are folded away.</p>
+        <span className="section-head-end">
+          <p className="section-note">Open source. Each shows the result first; details are folded away.</p>
+          <Live st={st} />
+        </span>
       </header>
 
       <div className="featured">

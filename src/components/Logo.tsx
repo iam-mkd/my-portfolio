@@ -29,7 +29,7 @@ export function Logo({ tool, size = 20 }: { tool: Tool; size?: number }) {
       style={{ color: `#${hex}` }}
       width={size}
       height={size}
-      viewBox="0 0 24 24"
+      viewBox={icon.viewBox ?? '0 0 24 24'}
       fill="currentColor"
       aria-hidden
       focusable="false"

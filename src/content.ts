@@ -1,3 +1,6 @@
+import type { ServiceId } from './chaos'
+import type { tools as ToolMap } from './logos'
+
 /**
  * Every piece of personal content on the site lives in this file.
  * Edit here; components only render what is below.
@@ -13,16 +16,83 @@ export const profile = {
   years: '7+ years',
   location: 'Chennai, India',
   intro:
-    'Java backend developer at TCS. I build Spring Boot APIs and Apache Camel integrations, and open-source tools for testing how systems fail.',
-  availability: 'Open to senior backend roles',
+    'I’m a senior software engineer with 7+ years at TCS on Citi’s fraud and dispute platform. I build backend services, integrations and AI features that keep working when things fail.',
+  availability: 'Open to senior backend and AI engineering roles',
   rolesSought:
-    'I’m looking for senior backend or platform engineering roles: Java and Spring Boot services, integrations, and the reliability work around them. Based in Chennai, open to remote.',
+    'I’m looking for senior software engineering roles in backend, Java and AI: services, integrations, LLM features and the reliability work around them. Based in Chennai, open to remote.',
   email: 'mrinmoy03das@gmail.com',
   github: 'https://github.com/iam-mkd',
   githubUser: 'iam-mkd',
   linkedin: 'https://www.linkedin.com/in/mrinmoy-kumar-das-749a32121',
   resume: '/Mrinmoy-Kumar-Das-Resume.pdf',
 }
+
+/* ───────────────────────── What I build ───────────────────────── */
+
+export type Track = {
+  title: string
+  body: string
+  proof: { value: string; label: string }
+  tools: (keyof typeof ToolMap)[]
+  /** The simulated service whose faults this track reacts to. */
+  service: ServiceId
+}
+
+export const tracks: Track[] = [
+  {
+    title: 'Backend systems',
+    body: 'Java and Spring Boot services, REST and SOAP APIs, Apache Camel integrations and Kafka events for banking-scale traffic.',
+    proof: { value: '21', label: 'microservices, 100% of fraud and dispute cases automated' },
+    tools: ['java', 'springBoot', 'kafka', 'postgres'],
+    service: 'work',
+  },
+  {
+    title: 'Reliability and platform',
+    body: 'Production that stays calm: JVM tuning, circuit breakers, retries and fallbacks, and canary and blue-green releases on OpenShift.',
+    proof: { value: '30+', label: 'production releases coordinated a year' },
+    tools: ['openshift', 'kubernetes', 'jenkins', 'grafana'],
+    service: 'exp',
+  },
+  {
+    title: 'AI engineering',
+    body: 'Production RAG, agent evaluation and LLM tooling that is tested like any other code, with fallbacks when the model fails.',
+    proof: { value: '28 → 24', label: 'minutes per dispute call with a RAG service' },
+    tools: ['python', 'langgraph', 'qdrant', 'fastapi'],
+    service: 'ai',
+  },
+]
+
+/** Before/after bars. Widths are percentages of the larger value. */
+export const impact = [
+  {
+    value: '−48.7%',
+    label: 'memory in a production rules service',
+    before: { width: 100, label: '100%' },
+    after: { width: 51.3, label: '51.3%' },
+    note: 'Metaspace exhaustion caused about 3 restarts a month; now none.',
+  },
+  {
+    value: '−50%',
+    label: 'latency on six rule services',
+    before: { width: 100, label: 'JBoss' },
+    after: { width: 50, label: 'Boot' },
+    note: 'Moved from JBoss to Spring Boot with Kogito. 85% faster startup.',
+  },
+  {
+    value: '+42%',
+    label: 'throughput on the same services',
+    before: { width: 70.4, label: '1.00×' },
+    after: { width: 100, label: '1.42×' },
+    note: 'Async processing, lazy loading and JVM tuning.',
+  },
+  {
+    value: '28 → 24',
+    label: 'minutes per dispute call',
+    before: { width: 100, label: '28 min' },
+    after: { width: 85.7, label: '24 min' },
+    note: 'A production RAG service I built end to end, frontend included.',
+  },
+]
 
 /* ───────────────────────── Experience ───────────────────────── */
 

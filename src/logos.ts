@@ -12,7 +12,7 @@ export type Tool = { name: string; icon?: IconKey; mono?: string }
 const t = (name: string, icon?: IconKey, mono?: string): Tool => ({ name, icon, mono })
 
 export const tools = {
-  java: t('Java', 'siOpenjdk'),
+  java: t('Java', 'diJava'),
   python: t('Python', 'siPython'),
   sql: t('SQL', undefined, 'SQL'),
   springBoot: t('Spring Boot', 'siSpringboot'),
@@ -27,7 +27,7 @@ export const tools = {
   oracle: t('Oracle', undefined, 'OR'),
   postgres: t('PostgreSQL', 'siPostgresql'),
   mongodb: t('MongoDB', 'siMongodb'),
-  redis: t('Redis', 'siRedis'),
+  redis: t('Redis', 'diRedis'),
   qdrant: t('Qdrant', 'siQdrant'),
   kubernetes: t('Kubernetes', 'siKubernetes'),
   openshift: t('OpenShift', 'siRedhatopenshift'),

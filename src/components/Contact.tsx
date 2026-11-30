@@ -12,7 +12,7 @@ export function Contact() {
   return (
     <section id="contact" className="section contact" aria-labelledby="contact-title">
       <h2 id="contact-title" className="contact-title">
-        Have a system that needs to stay up? Let’s talk.
+        Every fault cleared. Let’s talk.
       </h2>
       <p className="contact-roles">{profile.rolesSought}</p>
       <div className="contact-row">

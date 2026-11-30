@@ -5,8 +5,7 @@ const KEY = 'theme'
 
 function initial(): Theme {
   const attr = document.documentElement.dataset.theme
-  if (attr === 'light' || attr === 'dark') return attr
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+  return attr === 'light' ? 'light' : 'dark'
 }
 
 export function useTheme() {
@@ -16,7 +15,7 @@ export function useTheme() {
     document.documentElement.dataset.theme = theme
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#13171d' : '#f2f4f7')
+      ?.setAttribute('content', theme === 'dark' ? '#000000' : '#f4f4f2')
   }, [theme])
 
   const toggle = useCallback(() => {

@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import { LazyMotion, MotionConfig } from 'motion/react'
 import { Header } from './components/Header'
-import { TraceHero } from './components/TraceHero'
+import { ChaosHero } from './components/ChaosHero'
+import { Build } from './components/Build'
+import { ChaosProvider } from './components/ChaosProvider'
 import { LogoMarquee } from './components/LogoMarquee'
 import { Projects } from './components/Projects'
 import { Experience } from './components/Experience'
@@ -34,26 +36,29 @@ export default function App() {
   return (
     <LazyMotion features={loadFeatures} strict>
       <MotionConfig reducedMotion="user">
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <Header theme={theme} onToggleTheme={toggle} onOpenPalette={() => setPaletteOpen(true)} />
-        <main id="main" tabIndex={-1}>
-          <span id="top" />
-          <TraceHero />
-          <LogoMarquee />
-          <Projects />
-          <Experience />
-          <Recently />
-          <Contact />
-        </main>
-        <footer className="site-footer">
-          <span>
-            © {YEAR} {profile.name}
-          </span>
-          <span>Built with React, TypeScript and Motion</span>
-        </footer>
-        <CommandPalette open={paletteOpen} onClose={close} onToggleTheme={toggle} theme={theme} />
+        <ChaosProvider>
+          <a href="#main" className="skip-link">
+            Skip to content
+          </a>
+          <Header theme={theme} onToggleTheme={toggle} onOpenPalette={() => setPaletteOpen(true)} />
+          <main id="main" tabIndex={-1}>
+            <span id="top" />
+            <ChaosHero />
+            <LogoMarquee />
+            <Build />
+            <Projects />
+            <Experience />
+            <Recently />
+            <Contact />
+          </main>
+          <footer className="site-footer">
+            <span>
+              © {YEAR} {profile.name}
+            </span>
+            <span>Built with React, TypeScript and Motion</span>
+          </footer>
+          <CommandPalette open={paletteOpen} onClose={close} onToggleTheme={toggle} theme={theme} />
+        </ChaosProvider>
       </MotionConfig>
     </LazyMotion>
   )

@@ -3,8 +3,10 @@ import { AnimatePresence, m } from 'motion/react'
 import { profile } from '../content'
 import { onSectionLink } from '../navigate'
 import { Moon, Sun } from './icons'
+import { FaultBar } from './FaultBar'
 
 const NAV = [
+  { id: 'build', label: 'Build' },
   { id: 'work', label: 'Work' },
   { id: 'experience', label: 'Experience' },
   { id: 'recently', label: 'Recently' },
@@ -154,6 +156,7 @@ export function Header({
 
   return (
     <header className="site-header">
+      <FaultBar />
       <ScrollProgress />
       <div className="site-header-inner">
         <a href="#top" className="mark" aria-label={`${profile.name}, back to top`}>

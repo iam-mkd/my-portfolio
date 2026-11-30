@@ -4,21 +4,32 @@ import { ToolChip } from './Logo'
 import { useIcon } from '../useIcon'
 import { Stats } from './Stats'
 import { ArrowUpRight } from './icons'
+import { Live } from './Live'
+import { useChaos } from '../chaos'
 
 export function Experience() {
   const tcs = useIcon(companyLogo)
+  const st = useChaos().services.exp.st
   return (
-    <section id="experience" className="section" aria-labelledby="exp-title">
+    <section
+      id="experience"
+      className="section"
+      aria-labelledby="exp-title"
+      data-degraded={st === 'ok' ? undefined : st}
+    >
       <header className="section-head">
         <h2 id="exp-title">Experience</h2>
-        <p className="section-note">What I owned, the constraint, and what changed.</p>
+        <span className="section-head-end">
+          <p className="section-note">Incidents I’ve resolved: the constraint, what I changed, what it did.</p>
+          <Live st={st} />
+        </span>
       </header>
 
       <Stats items={stats} />
 
       <div className="role-head">
         <span className="company-logo" aria-hidden>
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" focusable="false">
+          <svg viewBox={tcs?.viewBox ?? '0 0 24 24'} width="26" height="26" fill="currentColor" focusable="false">
             {tcs && <path d={tcs.path} />}
           </svg>
         </span>
@@ -34,7 +45,7 @@ export function Experience() {
       <p className="role-client">Client: {role.client}</p>
       <p className="role-summary">{role.summary}</p>
 
-      <ol className="cases" aria-label="Work I owned">
+      <ol className="cases" aria-label="Incidents I resolved">
         {caseStudies.map((c) => (
           <li key={c.title} className="case">
             <div className="case-metric">
@@ -42,7 +53,10 @@ export function Experience() {
               <span className="case-label">{c.metric.label}</span>
             </div>
             <div className="case-body">
-              <h4>{c.title}</h4>
+              <h4>
+                {c.title}
+                <span className="resolved">resolved</span>
+              </h4>
               <dl className="case-facts">
                 <div>
                   <dt>System</dt>
