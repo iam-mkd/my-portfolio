@@ -1,6 +1,7 @@
 import { useId, useState, type ReactNode } from 'react'
 import { AnimatePresence, m } from 'motion/react'
-import { moreProjects, profile, runweave, scoutflow, type Detail } from '../content'
+import { moreProjects, profile, runweave, scoutflow, worldtree, type Detail } from '../content'
+import { DemoVideo } from './DemoVideo'
 import { CopyButton } from './CopyButton'
 import { RunWeaveMedia } from './RunWeaveMedia'
 import { ShortenerDiagram } from './ShortenerDiagram'
@@ -124,12 +125,12 @@ function EvalChart() {
   )
 }
 
-function RunReport() {
-  const r = runweave.report
+function RunReport({ project = runweave }: { project?: typeof runweave | typeof worldtree }) {
+  const r = project.report
   return (
     <figure className="proof">
       <figcaption className="proof-title">{r.caption}</figcaption>
-      <pre className="report" tabIndex={0} aria-label="Example RunWeave terminal output">
+      <pre className="report" tabIndex={0} aria-label={`Example ${project.name} terminal output`}>
         <code>
           {r.lines.map((l) => (
             <span key={l.text} className="report-line" data-tone={l.tone}>
@@ -140,8 +141,8 @@ function RunReport() {
       </pre>
       <p className="proof-conclusion">{r.note}</p>
       <div className="install">
-        <code>{runweave.install}</code>
-        <CopyButton text={runweave.install} label="Copy install command" />
+        <code>{project.install}</code>
+        <CopyButton text={project.install} label={`Copy ${project.name} install command`} />
       </div>
     </figure>
   )
@@ -160,6 +161,43 @@ export function Projects() {
       </header>
 
       <div className="featured">
+        <article className="feature feature--wide" aria-labelledby="p-worldtree">
+          <div className="feature-span">
+            <div className="feature-head">
+              <h3 id="p-worldtree">
+                {worldtree.name}
+                <span className="feature-badge">New · v0.1.0</span>
+              </h3>
+              <Lang lang={worldtree.language} />
+            </div>
+            <p className="feature-summary">{worldtree.summary}</p>
+          </div>
+          <figure className="media feature-span">
+            <div className="media-stage media-stage--terminal">
+              <DemoVideo
+                src="/media/worldtree/demo.mp4"
+                poster="/media/worldtree/demo-poster.jpg"
+                width={956}
+                height={600}
+                label="32-second WorldTree demo: two worlds of the same Spring Boot, Postgres and Redis app start side by side on different ports, doctor --prove shows they share nothing, then both are removed"
+              />
+            </div>
+            <figcaption className="media-caption">
+              A real run of scripts/demo.sh on Windows 11 with Docker Desktop.
+            </figcaption>
+          </figure>
+          <RunReport project={worldtree} />
+          <div className="feature-col">
+            <p className="stack-line">{worldtree.stack.join(', ')}</p>
+            <div className="feature-foot">
+              <SourceLink href={worldtree.repo} name={worldtree.name} />
+            </div>
+            <Disclosure label="How WorldTree works">
+              <Details items={worldtree.details} />
+            </Disclosure>
+          </div>
+        </article>
+
         <article className="feature" aria-labelledby="p-runweave">
           <div className="feature-head">
             <h3 id="p-runweave">{runweave.name}</h3>

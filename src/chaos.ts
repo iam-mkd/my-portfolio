@@ -26,7 +26,7 @@ export const SERVICES: { id: ServiceId; name: string; route: string; ok: string;
     id: 'work',
     name: 'Selected work',
     route: '/api/work',
-    ok: 'RunWeave, ScoutFlow and two more open-source projects, each with measured results.',
+    ok: 'WorldTree, RunWeave, ScoutFlow and two more open-source projects, each with proof.',
     ms: 41,
   },
   {

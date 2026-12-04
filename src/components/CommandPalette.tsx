@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, m } from 'motion/react'
-import { moreProjects, profile, runweave, scoutflow } from '../content'
+import { moreProjects, profile, runweave, scoutflow, worldtree } from '../content'
 import { goToSection } from '../navigate'
 import { copyText } from '../clipboard'
 import { Search } from './icons'
@@ -32,7 +32,7 @@ function PaletteBody({ onClose, onToggleTheme, theme }: Props) {
       nav: true,
       run: () => goToSection(id),
     })
-    const projects = [runweave, scoutflow, ...moreProjects]
+    const projects = [worldtree, runweave, scoutflow, ...moreProjects]
     return [
       {
         id: 'inject',

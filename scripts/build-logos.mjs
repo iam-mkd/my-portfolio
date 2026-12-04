@@ -15,6 +15,7 @@ const ICONS = [
   'siElastic',
   'siFastapi',
   'siGit',
+  'siGo',
   'siGithubcopilot',
   'siGooglecloud',
   'siGrafana',
