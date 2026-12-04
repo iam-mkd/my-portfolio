@@ -20,6 +20,7 @@ const img = (name: string, src: string): Tool => ({ name, img: src })
 export const tools = {
   java: t('Java', 'diJava'),
   python: t('Python', 'siPython'),
+  go: t('Go', 'siGo'),
   sql: t('SQL', undefined, 'SQL'),
   javascript: t('JavaScript', 'siJavascript'),
   react: t('React', 'siReact'),
@@ -97,7 +98,7 @@ export const marquee: Tool[] = [
 ]
 
 export const toolbox: { group: string; items: Tool[] }[] = [
-  { group: 'Languages', items: [tools.java, tools.python, tools.sql] },
+  { group: 'Languages', items: [tools.java, tools.python, tools.go, tools.sql] },
   {
     group: 'Backend',
     items: [

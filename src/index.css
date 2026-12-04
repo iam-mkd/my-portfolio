@@ -2353,3 +2353,65 @@ video.media-frame {
     translate: none;
   }
 }
+
+/* ───────── WorldTree: full-width lead project ───────── */
+.feature--wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 18px 32px;
+  align-items: start;
+}
+.feature-span {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.feature--wide .media {
+  margin: 0;
+}
+.feature--wide .feature-summary {
+  max-width: 72ch;
+  margin-top: 14px;
+}
+.feature-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.feature--wide .disclosure {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+.feature--wide .disclosure-btn {
+  padding: 0;
+}
+.feature--wide .disclosure-inner {
+  padding: 0 0 18px;
+}
+.feature-badge {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--good) 13%, transparent);
+  color: var(--good-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: 5px;
+  white-space: nowrap;
+}
+.media-stage--terminal {
+  aspect-ratio: 956 / 600;
+  background: #0d1117;
+}
+.project-lang[data-lang='Go']::before {
+  background: #00add8;
+}
+@media (max-width: 1020px) {
+  .feature--wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

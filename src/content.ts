@@ -222,6 +222,49 @@ export const scoutflow = {
   ] as Detail[],
 }
 
+export const worldtree = {
+  name: 'WorldTree',
+  language: 'Go',
+  summary:
+    'Gives every parallel AI coding agent its own local runtime, not just its own git worktree. One Go binary turns any docker-compose project into an isolated world: collision-free ports, its own Postgres and Redis, and cleanup that survives crashes. Released as v0.1.0.',
+  report: {
+    caption: 'Two agents, one app: output from the README',
+    lines: [
+      { text: '$ worldtree up ../agent-a', tone: 'cmd' },
+      { text: 'world 094eee10 ready: project wt-agent-a-094eee10', tone: 'ok' },
+      { text: '  postgres  *:29727 -> container 5432/tcp', tone: 'plain' },
+      { text: '$ worldtree up ../agent-b', tone: 'cmd' },
+      { text: 'world 685b5880 ready: project wt-agent-b-685b5880', tone: 'ok' },
+      { text: '  postgres  *:27750 -> container 5432/tcp', tone: 'plain' },
+      { text: '$ worldtree doctor --prove', tone: 'cmd' },
+      { text: 'postgres  ok  a token written in each is absent in the other', tone: 'plain' },
+      { text: 'isolation proved for 2 world(s)', tone: 'ok' },
+    ] as { text: string; tone: 'cmd' | 'ok' | 'plain' }[],
+    note: 'Without it, the second agent fails on a taken container name or port 5432, or silently shares the first agent’s database and runs its migrations against the wrong schema.',
+  },
+  stack: ['Go', 'Docker Compose', 'PostgreSQL', 'Redis', 'GoReleaser', 'GitHub Actions'],
+  repo: 'https://github.com/iam-mkd/WorldTree',
+  install: 'brew install iam-mkd/tap/worldtree',
+  details: [
+    {
+      heading: 'Your compose files are never modified',
+      body: 'It reads the resolved project from docker compose config and generates an override: fixed container names are dropped, every published port is swapped for a leased one, and each world gets its own compose project, networks and volumes.',
+    },
+    {
+      heading: 'Ports that really are free',
+      body: 'Ports come from a file-locked per-user registry, and each one is probe-bound on 127.0.0.1, ::1, 0.0.0.0 and :: first, because Docker will publish [::]:5432 while a native Postgres holds 0.0.0.0:5432.',
+    },
+    {
+      heading: 'Crash-safe and provable',
+      body: 'A world is recorded before anything is created, and every step of up is idempotent; tests kill it after each step and check that a re-run converges. gc cleans up after killed runs and deleted worktrees, and doctor --prove writes a token into each world’s Postgres and Redis and checks no other world sees it.',
+    },
+    {
+      heading: 'Honest about its limits',
+      body: 'It refuses what it cannot isolate (host networking, pinned subnets, static IPs) instead of pretending, and it prevents accidental collisions between cooperating agents; it is not a sandbox. CI runs lint, unit tests on Linux, macOS and Windows, and real-Docker integration tests.',
+    },
+  ] as Detail[],
+}
+
 export const runweave = {
   name: 'RunWeave',
   language: 'Python',
@@ -332,6 +375,13 @@ export type Update = { date: string; title: string; body: string; url: string; s
 
 /** Curated, newest first. Add LinkedIn posts here with source: 'LinkedIn'. */
 export const updates: Update[] = [
+  {
+    date: '2026-12-03',
+    title: 'WorldTree v0.1.0 is out',
+    body: 'A Go CLI that gives each parallel AI coding agent its own Docker Compose runtime: leased ports, its own Postgres and Redis, crash-safe cleanup and an isolation check. Install with Homebrew, go install or a release archive.',
+    url: 'https://github.com/iam-mkd/WorldTree',
+    source: 'GitHub',
+  },
   {
     date: '2026-11-23',
     title: 'RunWeave now catches agents that write twice',

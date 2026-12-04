@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, useState } from 'react'
-import { AnimatePresence, m, useReducedMotion } from 'motion/react'
+import { useId, useState } from 'react'
+import { AnimatePresence, m } from 'motion/react'
+import { DemoVideo } from './DemoVideo'
 
 const BASE = '/media/runweave'
 
@@ -30,43 +31,6 @@ const TABS: Tab[] = [
     shot: 'load-tests',
   },
 ]
-
-function DemoVideo() {
-  const ref = useRef<HTMLVideoElement>(null)
-  const reduce = useReducedMotion()
-
-  // Play only while on screen; never autoplay under reduced motion.
-  useEffect(() => {
-    const v = ref.current
-    if (!v || reduce) return
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) void v.play().catch(() => {})
-        else v.pause()
-      },
-      { threshold: 0.4 },
-    )
-    io.observe(v)
-    return () => io.disconnect()
-  }, [reduce])
-
-  return (
-    <video
-      ref={ref}
-      className="media-frame"
-      src={`${BASE}/demo.mp4`}
-      poster={`${BASE}/demo-poster.jpg`}
-      width={960}
-      height={570}
-      muted
-      loop
-      playsInline
-      preload="none"
-      controls={reduce ?? false}
-      aria-label="12-second RunWeave demo: running evals and a load test from the CLI, then the workspace"
-    />
-  )
-}
 
 export function RunWeaveMedia() {
   const [active, setActive] = useState('demo')
@@ -142,7 +106,13 @@ export function RunWeaveMedia() {
                   />
                 </>
               ) : (
-                <DemoVideo />
+                <DemoVideo
+                  src={`${BASE}/demo.mp4`}
+                  poster={`${BASE}/demo-poster.jpg`}
+                  width={960}
+                  height={570}
+                  label="12-second RunWeave demo: running evals and a load test from the CLI, then the workspace"
+                />
               )}
             </m.div>
           </AnimatePresence>
