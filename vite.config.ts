@@ -46,7 +46,7 @@ function activity(): Plugin {
       }
       return html
         .replace(/<!--activity:rows:(\w+)-->/g, (_, name) =>
-          data.repos[name].recent.map((c) => row(c, data.generated)).join('\n'),
+          data.repos[name].recent.slice(0, 5).map((c) => row(c, data.generated)).join('\n'),
         )
         .replace(/%%activity:axis:(\d)%%/g, (_, i) => weekStart(i === '0' ? 0 : Math.floor(data.weeks / 2)))
         .replace(/%%activity:(\w+):(\w+)%%/g, (whole, name, field) => {
