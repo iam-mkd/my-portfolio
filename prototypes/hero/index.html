@@ -1,0 +1,402 @@
+<!doctype html>
+<!-- Prototype surface: two hero directions behind a picker. Not part of the build (vite builds only /index.html).
+     Delete this folder once a direction is promoted. -->
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="pill">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Hero prototypes · Mrinmoy Das</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Figtree:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<style>
+:root {
+  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
+  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
+  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
+  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-stretch: 96%;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --line: rgb(255 255 255 / .08);
+}
+body { margin: 0; background: var(--p-bg); color: var(--p-ink); font-family: var(--font-text); }
+
+/* context: the site's nav, simplified */
+.pnav { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: rgb(10 13 20 / .85); backdrop-filter: blur(10px); }
+.pnav__bar { display: flex; align-items: center; gap: 28px; height: 64px; }
+.pnav__logo { display: flex; align-items: center; gap: 10px; color: var(--p-ink); text-decoration: none; font-weight: 600; }
+.pnav__logo .mark { width: 18px; height: 18px; }
+.pnav__links { display: flex; gap: 22px; margin-right: auto; }
+.pnav__links a { color: var(--p-muted); text-decoration: none; font-size: 15px; transition: color 150ms ease-out; }
+@media (hover: hover) and (pointer: fine) { .pnav__links a:hover { color: var(--p-ink); } }
+@media (max-width: 639px) { .pnav__links { display: none; } .pnav__bar { justify-content: space-between; } }
+
+.hero-p { min-height: calc(100svh - 65px); display: grid; align-items: center; padding-block: 48px 96px; box-sizing: border-box; }
+.h-display { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-stretch: var(--display-stretch); line-height: 1.02; margin: 0; text-wrap: balance; }
+.lead { color: var(--p-ink); font-size: 19px; line-height: 1.5; margin: 0; max-width: 34em; text-wrap: pretty; }
+.muted { color: var(--p-muted); }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* shared entrance: transform + opacity, strong ease-out, staggered by --i */
+.in { animation: rise 420ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .in, .in-line { animation: fade 200ms ease-out both !important; animation-delay: 0ms !important; } @keyframes fade { from { opacity: 0; } } }
+
+/* ───────── Variant 1: Proof first ───────── */
+.proof { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+.proof__copy { display: grid; gap: 24px; justify-items: start; }
+.proof h1 { font-size: clamp(44px, 5.2vw, 76px); }
+.proof__facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+.proof__facts li { font: 500 13px/1 var(--font-mono); color: var(--p-muted); padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; }
+.proof__facts b { color: var(--p-ink); font-weight: 500; }
+
+.tw { background: #10141d; border-radius: 8px; box-shadow: 0 0 0 1px var(--line), 0 40px 80px -40px rgb(0 0 0 / .9); overflow: hidden; }
+.tw__tabs { display: flex; gap: 2px; padding: 6px; border-bottom: 1px solid var(--line); }
+.tw__tab { flex: 1; display: grid; gap: 3px; text-align: left; padding: 10px 12px; border: 0; border-radius: 5px; background: transparent; color: var(--p-muted); font: inherit; cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out, transform 160ms var(--ease-out); }
+.tw__tab b { color: var(--p-ink); font-weight: 500; font-size: 14px; }
+.tw__tab span { font-size: 12.5px; }
+.tw__tab[aria-selected="true"] { background: rgb(255 255 255 / .07); }
+.tw__tab[aria-selected="true"] b::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-radius: 50%; background: #7fd4a0; vertical-align: 2px; }
+@media (hover: hover) and (pointer: fine) { .tw__tab:hover { color: var(--p-ink); } }
+.tw__tab:active { transform: scale(0.98); }
+.tw__tab:focus-visible { outline: 2px solid var(--p-accent); outline-offset: -2px; }
+.tw__run { min-height: 330px; padding: 20px 22px 24px; font: 400 13.5px/1.75 var(--font-mono); color: #b7c0ce; }
+.tw__run p { margin: 0; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.tw__run .cmd { color: var(--p-ink); } .tw__run .cmd::before { content: "$ "; color: var(--p-accent); }
+.tw__run .ok { color: #7fd4a0; } .tw__run .warn { color: #f0c36b; } .tw__run .gap { margin-top: 12px; }
+.in-line { animation: line 220ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 140ms); }
+@keyframes line { from { opacity: 0; transform: translateX(-4px); } }
+.tw__foot { display: flex; justify-content: space-between; gap: 12px; padding: 12px 22px; border-top: 1px solid var(--line); font-size: 13px; color: var(--p-muted); }
+.tw__foot a { color: var(--p-ink); text-decoration-color: rgb(255 255 255 / .3); text-underline-offset: 3px; }
+@media (max-width: 1023px) { .proof { grid-template-columns: 1fr; gap: 40px; } }
+@media (max-width: 639px) { .tw__tab span { display: none; } .tw__run { font-size: 12px; padding: 16px; min-height: 300px; } }
+
+/* ───────── Variant 2: Then and now ───────── */
+.ledger { display: grid; gap: 36px; }
+.ledger__head { display: grid; gap: 22px; justify-items: center; text-align: center; }
+.ledger h1 { font-size: clamp(38px, 4vw, 58px); max-width: 16em; }
+.ledger h1 .then { color: var(--p-muted); }
+.ledger .lead { text-align: center; }
+.lg { border-top: 1px solid var(--line); }
+.lg__cols, .lg__row { display: grid; grid-template-columns: minmax(0, 1fr) 168px minmax(0, 1fr); align-items: center; }
+.lg__cols { padding: 14px 0; font-size: 14px; color: var(--p-muted); border-bottom: 1px solid var(--line); }
+.lg__cols > :last-child { text-align: left; } .lg__cols > :first-child { text-align: right; }
+.lg__cols b { color: var(--p-ink); font-weight: 500; }
+.lg__row { position: relative; padding: 18px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.lg__then { text-align: right; color: var(--p-muted); transition: color 200ms ease-out; }
+.lg__now { color: var(--p-ink); }
+.lg__then b, .lg__now b { display: block; font: 400 24px/1.15 var(--font-display); letter-spacing: -0.02em; font-stretch: var(--display-stretch); margin-bottom: 4px; }
+.lg__then b { color: var(--p-ink); }
+.lg__then span, .lg__now span { font-size: 15px; line-height: 1.45; }
+.lg__now span { color: var(--p-muted); }
+.lg__bridge { position: relative; height: 100%; display: grid; place-items: center; }
+.lg__bridge::before { content: ""; position: absolute; left: 16px; right: 16px; top: 50%; height: 1px; background: var(--line); }
+.lg__bridge::after { content: ""; position: absolute; left: 16px; right: 16px; top: 50%; height: 1px; background: var(--p-accent); transform: scaleX(0); transform-origin: left; transition: transform 240ms var(--ease-out); }
+.lg__bridge i { position: relative; z-index: 1; font: 500 12px/1 var(--font-mono); font-style: normal; color: var(--p-muted); background: var(--p-bg); padding: 6px 8px; white-space: nowrap; border: 1px solid var(--line); border-radius: 4px; transition: color 200ms ease-out, border-color 200ms ease-out; }
+.lg__row:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .lg__row:hover .lg__bridge::after { transform: scaleX(1); }
+  .lg__row:hover .lg__bridge i { color: var(--p-accent); border-color: rgb(90 185 252 / .5); }
+  .lg__row:hover .lg__then { color: var(--p-ink); }
+}
+.lg__row:focus-visible .lg__bridge::after { transform: scaleX(1); }
+/* entrance: the past settles first, then the present answers it */
+.lg__row .lg__then { animation: rise 420ms var(--ease-out) both; animation-delay: calc(200ms + var(--i) * 90ms); }
+.lg__row .lg__now { animation: rise 420ms var(--ease-out) both; animation-delay: calc(480ms + var(--i) * 90ms); }
+.lg__row .lg__bridge::after { animation: bridge 520ms var(--ease-out) both; animation-delay: calc(380ms + var(--i) * 90ms); }
+@keyframes bridge { 0% { transform: scaleX(0); } 60% { transform: scaleX(1); transform-origin: left; } 61% { transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
+@media (prefers-reduced-motion: reduce) { .lg__row .lg__then, .lg__row .lg__now { animation: fade 200ms ease-out both; } .lg__row .lg__bridge::after { animation: none; } }
+@media (max-width: 767px) {
+  .lg__cols { display: none; }
+  .lg__row { grid-template-columns: 1fr; gap: 10px; padding: 20px 0; }
+  .lg__then { text-align: left; order: 2; } .lg__bridge { order: 1; justify-items: start; } .lg__now { order: 3; }
+  .lg__bridge::before, .lg__bridge::after { display: none; }
+  .lg__then b, .lg__now b { font-size: 22px; }
+  .lg__then::before { content: "At Citi"; display: block; font-size: 13px; color: var(--p-muted); margin-bottom: 2px; }
+  .lg__now::before { content: "Now"; display: block; font-size: 13px; color: var(--p-accent); margin-bottom: 2px; }
+  .ledger .lead { text-align: left; } .ledger__head { justify-items: start; text-align: left; }
+}
+
+/* ───────── picker: verbatim from PICKER.md ───────── */
+.proto-picker {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.82);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 8px 24px rgba(0, 0, 0, 0.24),
+    0 2px 6px rgba(0, 0, 0, 0.12);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.proto-picker-highlight {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.proto-picker[data-ready] .proto-picker-highlight {
+  transition:
+    transform 250ms cubic-bezier(0.23, 1, 0.32, 1),
+    width 250ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .proto-picker[data-ready] .proto-picker-highlight { transition: none; }
+}
+.proto-picker-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color 150ms ease-out,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .proto-picker-item:hover {
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+.proto-picker-item:active {
+  transform: scale(0.97);
+}
+.proto-picker-item:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 2px;
+}
+.proto-picker-item[data-active] {
+  color: #fff;
+}
+.proto-picker-divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.proto-picker-replay {
+  padding: 0 10px;
+  font-size: 14px;
+}
+.proto-picker[data-position="top"] {
+  bottom: auto;
+  top: 24px;
+}
+</style>
+</head>
+<body>
+
+<header class="pnav">
+  <div class="wrap pnav__bar">
+    <a class="pnav__logo" href="/"><span class="mark" data-mark="dots" aria-hidden="true"></span>Mrinmoy Das</a>
+    <nav class="pnav__links" aria-label="Main"><a href="/#worldtree">Projects</a><a href="/#activity">Activity</a><a href="/#work">Work</a></nav>
+    <a class="btn btn--primary" href="mailto:mrinmoy03das@gmail.com">Email Mrinmoy</a>
+  </div>
+</header>
+
+<main id="stage"></main>
+
+<nav class="proto-picker" aria-label="Prototype variants">
+  <span class="proto-picker-highlight" aria-hidden="true"></span>
+  <button class="proto-picker-item" data-active aria-current="true">Proof first</button>
+  <button class="proto-picker-item">Then and now</button>
+  <span class="proto-picker-divider" aria-hidden="true"></span>
+  <button class="proto-picker-item proto-picker-replay" aria-label="Replay animation (R)">↻</button>
+</nav>
+
+<script>
+const buttons = `<div class="btns"><a class="btn btn--primary" href="mailto:mrinmoy03das@gmail.com">Email Mrinmoy</a><a class="btn btn--secondary" href="https://github.com/iam-mkd">See the code on GitHub</a></div>`;
+
+/* Variant 1 runs. WorldTree lines are from its README; RunWeave and ScoutFlow use their published numbers. */
+const runs = {
+  worldtree: {
+    lines: [
+      ['cmd', 'worldtree up ../agent-a'],
+      ['ok', 'world 094eee10 ready: postgres *:29727'],
+      ['cmd gap', 'worldtree up ../agent-b'],
+      ['ok', 'world 685b5880 ready: postgres *:27750'],
+      ['cmd gap', 'worldtree doctor --prove'],
+      ['', 'postgres  ok   a token written in each is absent in the other'],
+      ['ok', 'isolation proved for 2 world(s)'],
+    ],
+    foot: ['Go · v0.1.0', 'https://github.com/iam-mkd/WorldTree', 'Read the WorldTree README'],
+  },
+  runweave: {
+    lines: [
+      ['cmd', 'runweave eval suites/self --gate 0.95'],
+      ['', 'cases       13'],
+      ['', 'assertions  68'],
+      ['', 'faults      seeded: timeout, 429, dropped response'],
+      ['ok', 'pass rate   1.00   gate 0.95   passed'],
+      ['cmd gap', 'runweave load --concurrency 1,8,32'],
+      ['', 'p95 latency and throughput written to runs/load.json'],
+      ['ok', 'no API key needed: provider is simulated offline'],
+    ],
+    foot: ['Python · v0.1.1 on PyPI', 'https://github.com/iam-mkd/RunWeave', 'Read the RunWeave docs'],
+  },
+  scoutflow: {
+    lines: [
+      ['cmd', 'scoutflow eval --model live'],
+      ['ok', 'intent and constraints        8 / 8'],
+      ['ok', 'ranking and value score       6 / 6'],
+      ['warn', 'tool selection                2 / 6'],
+      ['warn', 'edge cases                    1 / 4'],
+      ['warn', 'grounding in scraped prices   1 / 6'],
+      ['gap', '18 of 30 cases pass'],
+      ['warn', 'the model still invents prices it did not scrape'],
+    ],
+    foot: ['Python · 30 graded cases', 'https://github.com/iam-mkd/ScoutFlow', 'See the ScoutFlow suite'],
+  },
+};
+const tabs = [
+  ['worldtree', 'WorldTree', 'A runtime per agent'],
+  ['runweave', 'RunWeave', 'Tests before merge'],
+  ['scoutflow', 'ScoutFlow', 'Where models fall short'],
+];
+const runHTML = (id) => {
+  const r = runs[id];
+  return `<div class="tw__run" id="tw-run" role="tabpanel" aria-live="polite">${r.lines.map(([c, t], i) => `<p class="in-line ${c}" style="--i:${i}">${t}</p>`).join('')}</div>
+    <div class="tw__foot"><span>${r.foot[0]}</span><a href="${r.foot[1]}">${r.foot[2]}</a></div>`;
+};
+
+const variants = [
+  () => `<section class="hero-p" aria-labelledby="h1"><div class="wrap"><div class="proof">
+      <div class="proof__copy">
+        <h1 id="h1" class="h-display in" style="--i:0">Tools that make AI agents safe to run</h1>
+        <p class="lead in" style="--i:1">I’m Mrinmoy Kumar Das, a senior backend engineer in Chennai. After seven years on Citi’s payment systems, I build open-source tools that isolate and test AI agents.</p>
+        <div class="in" style="--i:2">${buttons}</div>
+        <ul class="proof__facts in" style="--i:3"><li><b>3</b> active repos</li><li><b>135</b> commits</li><li>WorldTree <b>v0.1.0</b></li></ul>
+      </div>
+      <div class="tw in" style="--i:2" data-tw>
+        <div class="tw__tabs" role="tablist" aria-label="Projects">${tabs.map(([id, n, s], i) => `<button class="tw__tab" role="tab" aria-selected="${i === 0}" aria-controls="tw-run" data-run="${id}"><b>${n}</b><span>${s}</span></button>`).join('')}</div>
+        <div data-run-host>${runHTML('worldtree')}</div>
+      </div>
+    </div></div></section>`,
+
+  () => `<section class="hero-p" aria-labelledby="h1"><div class="wrap"><div class="ledger">
+      <div class="ledger__head">
+        <h1 id="h1" class="h-display in" style="--i:0"><span class="then">Seven years keeping payments correct.</span> Now I make AI agents testable.</h1>
+        <p class="lead in" style="--i:1">I’m Mrinmoy Kumar Das, a senior backend engineer in Chennai. The habits that kept Citi’s fraud systems honest now go into open-source tools for AI agents.</p>
+        <div class="in" style="--i:2">${buttons}</div>
+      </div>
+      <div class="lg">
+        <div class="lg__cols in" style="--i:3"><span><b>At Citi</b>, through TCS</span><span></span><span><b>Now</b>, in open source</span></div>
+        <a class="lg__row" href="/#worldtree" style="--i:0">
+          <div class="lg__then"><b>21 microservices</b><span>Spring Boot on AWS and Kafka, kept running as tech lead for 13 engineers</span></div>
+          <div class="lg__bridge"><i>Isolation</i></div>
+          <div class="lg__now"><b>WorldTree</b><span>Each agent gets its own Postgres and Redis, with cleanup that survives a crash</span></div>
+        </a>
+        <a class="lg__row" href="/#runweave" style="--i:1">
+          <div class="lg__then"><b>48.7% less memory</b><span>in a production fraud rules service</span></div>
+          <div class="lg__bridge"><i>Load and faults</i></div>
+          <div class="lg__now"><b>RunWeave</b><span>Evals, load tests and seeded faults; a failed gate fails the pull request</span></div>
+        </a>
+        <a class="lg__row" href="/#scoutflow" style="--i:2">
+          <div class="lg__then"><b>28 to 24 minutes</b><span>per dispute call, with a RAG assistant in production</span></div>
+          <div class="lg__bridge"><i>AI that’s graded</i></div>
+          <div class="lg__now"><b>ScoutFlow</b><span>A 30-case suite that shows where a live model falls short: 18 pass</span></div>
+        </a>
+      </div>
+    </div></div></section>`,
+];
+
+/* tabs in variant 1: user-triggered, so the run replays line by line */
+document.addEventListener('click', (e) => {
+  const tab = e.target.closest('.tw__tab');
+  if (!tab || tab.getAttribute('aria-selected') === 'true') return;
+  const tw = tab.closest('[data-tw]');
+  tw.querySelectorAll('.tw__tab').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+  tw.querySelector('[data-run-host]').innerHTML = runHTML(tab.dataset.run);
+});
+document.addEventListener('keydown', (e) => {
+  const tab = e.target.closest?.('.tw__tab');
+  if (!tab || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  e.stopImmediatePropagation();
+  const all = [...tab.parentElement.children];
+  const next = all[(all.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length];
+  next.focus(); next.click();
+}, true);
+
+/* picker wiring: verbatim from PICKER.md */
+const stage = document.getElementById('stage');
+const picker = document.querySelector('.proto-picker');
+const highlight = picker.querySelector('.proto-picker-highlight');
+const items = [...picker.querySelectorAll('.proto-picker-item:not(.proto-picker-replay)')];
+const replay = picker.querySelector('.proto-picker-replay');
+let current = 0;
+
+function moveHighlight() {
+  const el = items[current];
+  highlight.style.width = el.offsetWidth + 'px';
+  highlight.style.transform = `translateX(${el.offsetLeft}px)`;
+}
+
+function mount(i) {
+  stage.innerHTML = '';
+  requestAnimationFrame(() => { stage.innerHTML = variants[i](); });
+}
+
+function setActive(i) {
+  if (i < 0 || i >= variants.length) return;
+  current = i;
+  items.forEach((el, j) => {
+    el.toggleAttribute('data-active', j === i);
+    if (j === i) el.setAttribute('aria-current', 'true');
+    else el.removeAttribute('aria-current');
+  });
+  moveHighlight();
+  const url = new URL(location);
+  url.searchParams.set('v', i + 1);
+  history.replaceState(null, '', url);
+  mount(i);
+}
+
+items.forEach((el, i) => el.addEventListener('click', () => setActive(i)));
+replay?.addEventListener('click', () => mount(current));
+window.addEventListener('resize', moveHighlight);
+
+document.addEventListener('keydown', (e) => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const num = parseInt(e.key, 10);
+  if (num >= 1 && num <= variants.length) setActive(num - 1);
+  else if (e.key === 'ArrowRight') setActive((current + 1) % variants.length);
+  else if (e.key === 'ArrowLeft') setActive((current - 1 + variants.length) % variants.length);
+  else if (e.key === 'r' || e.key === 'R') mount(current);
+});
+
+const requested = parseInt(new URLSearchParams(location.search).get('v'), 10);
+setActive(requested >= 1 && requested <= variants.length ? requested - 1 : 0);
+requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
+</script>
+</body>
+</html>
