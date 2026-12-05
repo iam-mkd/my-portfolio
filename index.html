@@ -65,24 +65,27 @@
   @media (hover: hover) and (pointer: fine) { .term__tabs .tab:hover { color: var(--ink); border-color: var(--line-strong); } }
   .term__tabs[data-ink] .tab[aria-selected="true"] { background: transparent; color: var(--muted); border-color: var(--line); }
   .term__tabs .tab:active, .term__ink .tab.is-pressed { transform: scale(0.97); }
-  .term__ink { position: absolute; inset: 0; display: flex; gap: 4px; padding: 8px; background: var(--ink); pointer-events: none; visibility: hidden; clip-path: inset(0 100% 0 0); }
+  .term__ink { position: absolute; inset: 0; background: var(--ink); pointer-events: none; visibility: hidden; clip-path: inset(0 100% 0 0); }
   .term__tabs[data-ink] .term__ink { visibility: visible; }
-  .term__ink .tab { display: inline-flex; align-items: center; background: transparent; color: var(--bg); border-color: transparent; }
+  .term__ink .tab::before { content: attr(data-label); }
+  .term__ink .tab { position: absolute; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; background: transparent; color: var(--bg); border-color: transparent; }
   .term__ink.is-sliding { transition: clip-path 240ms cubic-bezier(0.77, 0, 0.175, 1); }
   .session { display: grid; align-content: start; gap: 4px; height: 330px; box-sizing: border-box; padding: 18px 20px 0; font: 400 13px/1.6 var(--font-mono); min-width: 0; position: relative; }
   .session[hidden] { display: none; }
-  .session p { margin: 0; white-space: pre; overflow: hidden; text-overflow: ellipsis; color: #b7c0ce; }
+  .session p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #b7c0ce; }
   .session .cmd { color: #e9edf3; } .session .cmd::before { content: "$ "; color: #5ab9fc; }
   .session .ok { color: #7fd4a0; } .session .warn { color: #f0c36b; } .session .note { color: #8891a1; }
   .session .gap { margin-top: 8px; }
   .session .foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid rgb(255 255 255 / .07); font: 400 13px/1.4 var(--font-text); color: #8891a1; white-space: normal; }
   .session .foot a { color: #e9edf3; }
-  .hero__facts { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-6) 0 0; padding: 0; list-style: none; border: 0; }
-  .hero__facts li { font: 500 13px/1 var(--font-mono); color: var(--muted); padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; }
+  .hero__facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); margin: var(--s-6) 0 0; padding: 0; list-style: none; }
+  .hero__facts li { font: 500 13px/1.4 var(--font-mono); color: var(--muted); }
   .hero__facts b { color: var(--ink); font-weight: 500; }
   .hero__text .hero__lead { color: var(--ink); }
   @media (max-width: 1023px) { .hero--split .hero__media { flex: none; height: auto; place-items: start stretch; } }
-  @media (max-width: 639px) { .hero--split .hero__media { padding: 0; background: none; } .hero__facts { display: none; } .term__tabs { padding: 6px; } .session { font-size: 11.5px; padding: 12px 14px 0; gap: 2px; height: 226px; } .session .gap { margin-top: 6px; } .session .foot { padding: 9px 14px; } }
+  /* on a tablet the run takes the height the hero leaves, so the hero ends on its screen's foot */
+  @media (min-width: 640px) and (max-width: 1023px) and (min-height: 1100px) { .session { height: 454px; } }
+  @media (max-width: 639px) { .hero--split .hero__media { padding: var(--s-3); } .hero__facts { display: none; } .term__tabs { padding: 6px; } .session { font-size: 11px; padding: 12px 12px 0; gap: 2px; height: 186px; } .session p { white-space: pre-wrap; overflow-wrap: anywhere; } .session .gap { margin-top: 6px; } .session .foot { display: none; } }
 
   /* app-frame (sections-library.md, app-frame): the commit list beside the open isolation check */
   .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
@@ -106,17 +109,76 @@
   }
 
   /* three commit cards across from 1024, text beside the panel on a tablet, stacked on a phone */
-  #activity .panel { --p-h: 340px; }
+  #activity .panel { --p-h: 400px; }
   .stat-cards > .card { grid-column: 1 / -1; }
   @media (min-width: 1024px) { .stat-cards > .card { grid-column: auto / span 4; } }
   @media (min-width: 640px) and (max-width: 1023px) {
-    #activity .panel { --p-h: 220px; }
+    #activity .panel { --p-h: 153px; }
     .stat-cards > .card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-auto-rows: min-content; column-gap: var(--s-6); align-content: start; }
     .stat-cards > .card > :not(.panel) { grid-column: 1; }
     .stat-cards > .card > .panel { grid-column: 2; grid-row: 1 / span 4; }
   }
   #scoutflow .frame .stage > .at-rise { --ay: 56px; }
-  @media (max-width: 639px) { #activity .panel { --p-h: 200px; } }
+  #work li { text-wrap: pretty; }
+  #work .dg-node.is-hit::after { animation: none; }
+  /* on a phone the achievements follow the diagram, so the section reads heading, intro, picture, results */
+  @media (max-width: 639px) {
+    #work .grid.fill { gap: var(--s-5); }
+    #work .span-5.stack-6 { display: contents; }
+    #work .span-5.stack-6 > * { margin-top: 0; }
+    #work .grid > .frame { order: 1; }
+    #work .span-5 > ul { order: 2; }
+  }
+  @media (max-width: 639px) and (max-height: 799px) { #work { --hm: 2; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app .ui-win__row:nth-child(n+5) { display: none; } #hero-h { font-size: 52px; } #activity .panel { --p-h: 284px; } }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #scoutflow .rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-8); }
+    #runweave .frame--split { margin-top: var(--s-3); }
+    #scoutflow { padding-bottom: 118px; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) and (max-height: 1099px) {
+    #scoutflow .grid > .frame { --ratio: 58%; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) { #activity .stat-cards { row-gap: var(--s-8); } }
+  @media (min-width: 640px) and (max-width: 1023px) and (min-height: 1100px) { #activity .panel { --p-h: 204px; } }
+  @media (max-width: 999px) { #scoutflow { --mo-gap: 20px; } }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #principle h2 { font-size: clamp(80px, 14vw, 132px); }
+    #principle .rows li { padding-block: var(--s-6); }
+    #runweave .frame--split { --ratio: 66%; }
+  }
+  @media (max-width: 639px) { #runweave .frame--split { --ratio: 60%; } }
+  /* a tall tablet (820x1180) has a third more height: the statement and the closing line take it in type */
+  @media (min-width: 640px) and (max-width: 1023px) and (min-height: 1100px) {
+    #principle h2 { font-size: 128px; }
+    #principle .rows li { padding-block: var(--s-8); }
+    #close-h { font-size: 84px; line-height: 1.05; }
+  }
+  /* the closing call and its links on one phone screen: the nav already carries the name */
+  @media (max-width: 639px) {
+    #contact { padding-bottom: 88px; }
+    #contact > .wrap { gap: var(--s-6); }
+    #contact .closing__links > .grid > .stack-4 { display: none; }
+    #contact .footer__legal { gap: var(--s-2); padding-top: var(--s-4); }
+  }
+  #scoutflow .grid > .frame { align-self: stretch; }
+  /* a lit sky ground under the dark chat card (the hero's landscape colours), so the card stands off it */
+  #scoutflow .grid > .frame { background: linear-gradient(170deg, #7d9bbd, #b4c8dc); }
+  @media (min-width: 1024px) { #scoutflow .grid > .frame { height: 100%; min-height: 0; } }
+  @media (max-width: 639px) { #scoutflow .grid > .frame { --ratio: 56%; } #scoutflow .rows > li { padding-block: var(--s-3); } #scoutflow .rows > li:first-child { padding-top: 0; } #scoutflow .frame .stage > .at-rise { --ay: 2px; } }
+  .app .ui-avatar { color: color-mix(in oklab, var(--u-ink) 88%, transparent); }
+  .app :is(.ui-win__st, .ui-win__age) { color: var(--u-text-2); }
+  .ui-chat__ph { color: color-mix(in oklab, var(--u-ink) 62%, var(--u-bg)); }
+  /* the hub diagram holds still: no colour fades in when it comes on screen */
+  #work .dg-node, #work .dg-node::before, #work .dg-node::after, #work .dg-node > * { transition: none; }
+  .app .ui-win__sub { white-space: normal; overflow: visible; text-overflow: clip; min-width: 0; overflow-wrap: anywhere; }
+  .app .ui-win .ui-win__row { height: auto; min-height: 44px; padding-block: 8px; grid-template-rows: auto; row-gap: 2px; }
+  @media (max-width: 1279px) { .app .ui-win .ui-win__row { grid-template-rows: auto auto; } .app .ui-win .ui-win__who { line-height: 18px; } }
+  html[data-buttons="pill"] .btn--secondary { background: color-mix(in oklab, var(--ink) 20%, var(--bg)); }
+  html[data-buttons="pill"] .btn--secondary:hover { background: color-mix(in oklab, var(--ink) 26%, var(--bg)); }
+  @media (min-width: 1024px) { #scoutflow { padding-bottom: 117px; } }
+  .nav__link[aria-current="location"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
+  @media (max-width: 639px) { #activity .panel { --p-h: 293px; } }
 </style>
 </head>
 <body>
@@ -152,8 +214,8 @@
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#activity">Activity</a></div>
-      <div class="nav__item"><a class="nav__link" href="#work">Work</a></div>
+      <div class="nav__item"><a class="nav__link" href="#activity">Commits</a></div>
+      <div class="nav__item"><a class="nav__link" href="#work">Citi work</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="mailto:mrinmoy03das@gmail.com">Email Mrinmoy</a>
@@ -179,7 +241,7 @@
             <button class="tab" role="tab" type="button" id="t-wt" aria-selected="true" aria-controls="run-wt">WorldTree</button>
             <button class="tab" role="tab" type="button" id="t-rw" aria-selected="false" aria-controls="run-rw" tabindex="-1">RunWeave</button>
             <button class="tab" role="tab" type="button" id="t-sf" aria-selected="false" aria-controls="run-sf" tabindex="-1">ScoutFlow</button>
-            <div class="term__ink" aria-hidden="true"><span class="tab">WorldTree</span><span class="tab">RunWeave</span><span class="tab">ScoutFlow</span></div>
+            <div class="term__ink" aria-hidden="true"><span class="tab" data-label="WorldTree"></span><span class="tab" data-label="RunWeave"></span><span class="tab" data-label="ScoutFlow"></span></div>
           </div>
           <div class="session" id="run-wt" role="tabpanel" aria-labelledby="t-wt">
             <p class="cmd">worldtree up ../agent-a</p>
@@ -250,7 +312,7 @@
             </div>
           </div>
         </div>
-        <div class="app__pane app__pane--open" data-ui-loop>
+        <div class="app__pane app__pane--open">
           <div class="ui ui-panel ui-term" data-ui="terminal-run">
             <div class="ui-term__head">
               <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -307,7 +369,7 @@
       <div data-moment="liquid-type" class="section-head" style="max-width:none">
         <h2 class="mo-lt__type" id="principle-h">Test agents like any other code</h2>
         <p class="t-lead measure">Each tool here started with a failure a demo never showed.</p>
-        <ul class="rows measure">
+        <ul class="rows">
           <li><span class="rows__name">Two agents running migrations on one database</span><span class="rows__value">WorldTree</span></li>
           <li><span class="rows__name">A write repeated after a lost response</span><span class="rows__value">RunWeave</span></li>
           <li><span class="rows__name">A price the model made up</span><span class="rows__value">ScoutFlow</span></li>
@@ -324,14 +386,14 @@
       </div>
       <div class="grid grid--top fill">
         <ul class="rows span-6">
-          <li><span class="rows__name">Intent and constraints</span><span class="rows__value">8 of 8</span></li>
-          <li><span class="rows__name">Ranking and value score</span><span class="rows__value">6 of 6</span></li>
-          <li><span class="rows__name">Tool selection</span><span class="rows__value">2 of 6</span></li>
-          <li><span class="rows__name">Edge cases</span><span class="rows__value">1 of 4</span></li>
-          <li><span class="rows__name">Grounding in scraped prices</span><span class="rows__value">1 of 6</span></li>
+          <li><span class="rows__name">Intent and constraints</span><span class="rows__value">8 of 8 pass</span></li>
+          <li><span class="rows__name">Ranking and value score</span><span class="rows__value">6 of 6 pass</span></li>
+          <li><span class="rows__name">Tool selection</span><span class="rows__value">2 of 6 pass</span></li>
+          <li><span class="rows__name">Edge cases</span><span class="rows__value">1 of 4 pass</span></li>
+          <li><span class="rows__name">Grounding in scraped prices</span><span class="rows__value">1 of 6 pass</span></li>
         </ul>
-        <div class="frame frame--lit frame--split span-6 start-7">
-          <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px)" data-ui-loop>
+        <div class="frame frame--split span-6 start-7">
+          <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px)">
             <div class="ui ui-panel ui-chat" data-ui="chat">
               <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">ScoutFlow</div><span class="ui-chat__online">Ollama</span><span class="ui-spacer"></span></div>
               <div class="ui-chat__body">
@@ -357,6 +419,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="activity-h">Commits in the last 13 weeks. <span class="muted">Counted from each repository’s history.</span></h2>
+        <p><a class="link" href="https://github.com/iam-mkd?tab=repositories">GitHub profile</a></p>
       </div>
       <div class="grid stat-cards">
         <article class="card card--row card--open">
@@ -366,12 +429,11 @@
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:32px" data-ui-loop>
               <div class="ui ui-panel ui-stat" data-ui="stat" data-from="0" data-to="%%activity:WorldTree:total%%" data-values="%%activity:WorldTree:values%%" data-prev="%%activity:WorldTree:zeros%%">
                 <div class="ui-stat__head">
-                  <div class="ui-stat__top"><span class="ui-stat__label">WorldTree commits</span><span class="ui-stat__range">13 weeks</span></div>
+                  <div class="ui-stat__top"><span class="ui-stat__label">WorldTree commits</span></div>
                   <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>%%activity:WorldTree:total%%</span><span class="ui-stat__sub">by week</span></div>
                 </div>
                 <div class="ui-stat__chart">
                   <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/><path class="ui-stat__cover" fill-rule="evenodd" d=""/><g class="ui-stat__bars">%%activity:WorldTree:bars%%</g></svg>
-                  <div class="ui-stat__axis" aria-hidden="true"><span>%%activity:axis:0%%</span><span>%%activity:axis:1%%</span><span>This week</span></div>
                 </div>
               </div>
             </div></div>
@@ -384,12 +446,11 @@
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:32px">
               <div class="ui ui-panel ui-stat" data-ui="stat" data-from="0" data-to="%%activity:RunWeave:total%%" data-values="%%activity:RunWeave:values%%" data-prev="%%activity:RunWeave:zeros%%">
                 <div class="ui-stat__head">
-                  <div class="ui-stat__top"><span class="ui-stat__label">RunWeave commits</span><span class="ui-stat__range">13 weeks</span></div>
+                  <div class="ui-stat__top"><span class="ui-stat__label">RunWeave commits</span></div>
                   <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>%%activity:RunWeave:total%%</span><span class="ui-stat__sub">by week</span></div>
                 </div>
                 <div class="ui-stat__chart">
                   <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/><path class="ui-stat__cover" fill-rule="evenodd" d=""/><g class="ui-stat__bars">%%activity:RunWeave:bars%%</g></svg>
-                  <div class="ui-stat__axis" aria-hidden="true"><span>%%activity:axis:0%%</span><span>%%activity:axis:1%%</span><span>This week</span></div>
                 </div>
               </div>
             </div></div>
@@ -402,12 +463,11 @@
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:32px">
               <div class="ui ui-panel ui-stat" data-ui="stat" data-from="0" data-to="%%activity:ScoutFlow:total%%" data-values="%%activity:ScoutFlow:values%%" data-prev="%%activity:ScoutFlow:zeros%%">
                 <div class="ui-stat__head">
-                  <div class="ui-stat__top"><span class="ui-stat__label">ScoutFlow commits</span><span class="ui-stat__range">13 weeks</span></div>
+                  <div class="ui-stat__top"><span class="ui-stat__label">ScoutFlow commits</span></div>
                   <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>%%activity:ScoutFlow:total%%</span><span class="ui-stat__sub">by week</span></div>
                 </div>
                 <div class="ui-stat__chart">
                   <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/><path class="ui-stat__cover" fill-rule="evenodd" d=""/><g class="ui-stat__bars">%%activity:ScoutFlow:bars%%</g></svg>
-                  <div class="ui-stat__axis" aria-hidden="true"><span>%%activity:axis:0%%</span><span>%%activity:axis:1%%</span><span>This week</span></div>
                 </div>
               </div>
             </div></div>
@@ -417,18 +477,18 @@
     </div>
   </section>
 
-  <section class="section" id="work" style="--hm: 2" aria-labelledby="work-h">
+  <section class="section" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="grid grid--top fill">
         <div class="span-5 stack-6">
           <h2 id="work-h">7 years on Citi’s fraud and payments systems</h2>
           <p class="t-lead">At Tata Consultancy Services I build Spring Boot services on AWS, Kafka integrations and React frontends for Citi, and mentor 13 engineers as tech lead.</p>
+          <a class="link" href="/Mrinmoy-Kumar-Das-Resume.pdf">Download the résumé</a>
           <ul class="stack-3">
             <li>21 microservices built and maintained</li>
             <li>48.7% less memory in a production rules service</li>
             <li>Dispute calls cut from 28 to 24 minutes with RAG</li>
           </ul>
-          <a class="link" href="/Mrinmoy-Kumar-Das-Resume.pdf">Download the résumé</a>
         </div>
         <div class="frame frame--fill span-6 start-7">
           <div class="dg" data-diagram='{"layout": "hub", "alt": "The Citi fraud and disputes work runs on Java, Spring Boot, Kafka, AWS, Kubernetes and React.", "center": {"label": "Citi fraud and disputes", "icon": "ui:landmark"}, "spokes": [{"label": "Java", "icon": "logos:java"}, {"label": "Spring Boot", "icon": "logos:spring-icon"}, {"label": "Kafka", "icon": "logos:kafka-icon"}, {"label": "AWS", "icon": "logos:aws"}, {"label": "Kubernetes", "icon": "logos:kubernetes"}, {"label": "React", "icon": "logos:react"}]}'></div>
@@ -477,6 +537,27 @@
 <script type="module" src="/assets/layout/layout.js"></script>
 <script type="module" src="/assets/diagrams/mount.js"></script>
 <script type="module">
+  // the nav word of the section on screen carries a 2px bar (aria-current="location")
+  const links = [...document.querySelectorAll('.nav__links > .nav__item > .nav__link')];
+  const owner = { worldtree: '#worldtree', runweave: '#worldtree', principle: '#worldtree', scoutflow: '#worldtree', activity: '#activity', work: '#work' };
+  const seen = new Map();
+  const mark = () => {
+    let best = null, most = 0;
+    seen.forEach((r, id) => { if (r > most) { most = r; best = id; } });
+    const href = most > 0 ? owner[best] : null;
+    links.forEach(a => a.getAttribute('href') === href ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+  };
+  const io = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target.id, e.intersectionRatio)); mark(); }, { threshold: [0, .25, .5, .75, 1] });
+  // the section links only show in the bar from 1024px; under that they sit in the closed menu, so nothing is watched
+  const wide = matchMedia('(min-width: 1024px)');
+  const watch = () => {
+    io.disconnect(); seen.clear(); mark();
+    if (wide.matches) Object.keys(owner).forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+  };
+  wide.addEventListener('change', watch);
+  watch();
+</script>
+<script type="module">
   // the hero's project tabs: takes over from system.js (its listeners never see these events) so that
   // a click slides the ink and fades the run in, the keyboard switches at once, and a slide retargets
   const list = document.querySelector('.term__tabs');
@@ -486,6 +567,11 @@
     const copies = [...ink.children];
     const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     let current = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+    // each copy sits exactly over its tab, so the ink's labels line up with the real ones at every width
+    const place = () => copies.forEach((c, j) => {
+      const t = tabs[j];
+      Object.assign(c.style, { left: `${t.offsetLeft}px`, top: `${t.offsetTop}px`, width: `${t.offsetWidth}px`, height: `${t.offsetHeight}px` });
+    });
     const clip = (slide) => {
       const t = tabs[current];
       const r = `inset(${t.offsetTop}px ${list.clientWidth - t.offsetLeft - t.offsetWidth}px ${list.clientHeight - t.offsetTop - t.offsetHeight}px ${t.offsetLeft}px round 999px)`;
@@ -526,9 +612,10 @@
       t.addEventListener('pointerdown', () => copies[i].classList.add('is-pressed'));
       ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => t.addEventListener(ev, off));
     });
-    new ResizeObserver(() => clip(false)).observe(list);
-    document.fonts?.ready.then(() => clip(false));
-    clip(false);
+    const settle = () => { place(); clip(false); };
+    new ResizeObserver(settle).observe(list);
+    document.fonts?.ready.then(settle);
+    settle();
     list.setAttribute('data-ink', '');
   }
 </script>
