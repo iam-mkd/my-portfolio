@@ -1,0 +1,32 @@
+# Design rules
+
+Rules the owner of this portfolio has set or confirmed. Follow them when building or changing any part of the site.
+
+## Content
+
+- **The site shows only repositories that are original work and still active: not a fork, not archived, and at least one commit in the last 90 days. Never list practice, tutorial or forked repositories, and never add a project by hand that has not passed that test.**
+  Why: only projects being actively built should represent the owner.
+  Check: `scripts/activity.mjs` (`npm run activity`) leaves out forks, archived repositories and anything with no commit in 90 days, and the build fails if `index.html` names a project missing from `src/activity.json`. To add a project, add it to `REPOS` in that script.
+  <!-- 2026-12-05: "only showing relevant github projects that is actively worked on, should not show practice or forked repos". Applies to this project only. -->
+
+## Layout
+
+- **The hero leads with real output from the owner's own tools (a terminal run, eval results), never a career story or a statement of views. The Citi background stays one clause in the intro.**
+  Why: the work itself is the strongest signal; a career story reads as a claim rather than proof.
+  <!-- 2026-12-05: picked "Proof first" over the "Then and now" (Citi beside each tool) and engineer's-notebook hero directions: "1 looks better, lets go with it". Reason confirmed. -->
+
+## Motion
+
+- **Tabs switched from the keyboard (arrow keys, Home, End) change instantly: no indicator slide, no panel fade. Only a pointer click animates.**
+  Why: no issues should be seen on the final product, and keyboard users step through tabs quickly enough that waiting on each fade reads as lag.
+  <!-- 2026-12-05: approved the review finding; "fix all minor issues, no issues should be seen on the final product" -->
+
+- **A tab's label colour never animates separately from its selected highlight. Draw the highlight as a copy of the tab row in the selected colours (one continuous ink layer, labels in `--bg`), clipped with `clip-path: inset(... round 999px)` to the chosen tab, and animate only the clip-path (240ms, `cubic-bezier(0.77, 0, 0.175, 1)`).**
+  Why: no issues should be seen on the final product; a label on a different curve from its highlight is briefly dark-on-dark or light-on-light. The hero's project tabs in `index.html` are the reference implementation.
+  <!-- 2026-12-05: approved the review finding; "fix all minor issues, no issues should be seen on the final product" -->
+
+## Review
+
+- **Fix every finding from a design or animation review, minor ones included, before calling the work done. Never leave a known issue on the shipped page.**
+  Why: no issues should be seen on the final product.
+  <!-- 2026-12-05: "fix all minor issues, no issues should be seen on the final product" -->
