@@ -54,24 +54,25 @@
 <link rel="modulepreload" href="/assets/moments/line-carries-colour/moment.js">
 <!-- page CSS: only what sits inside a visual, and one --p-h per card group -->
 <style>
-  /* hero window: a terminal with the three repositories beside the session */
-  .hero__window { background: radial-gradient(120% 70% at 50% 120%, #1d3350 0 45%, transparent 46%), linear-gradient(#0f1a2b, #142a44 70%, #1b3a5c); }
-  .term { background: #10141d; color: #e9edf3; border-radius: 8px; overflow: hidden; font: 400 14px/1.45 var(--font-text); box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .8); }
-  .term__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .07); font-size: 13px; color: #9aa3b2; }
-  .term__bar b { color: #e9edf3; font-weight: 500; } .term__bar .sp { flex: 1; }
-  .term__dots { display: flex; gap: 6px; } .term__dots i { width: 10px; height: 10px; border-radius: 50%; background: #333a46; }
-  .term__body { display: grid; grid-template-columns: 250px 1fr; min-height: 420px; }
-  .repos { border-right: 1px solid rgb(255 255 255 / .07); padding: 10px; display: grid; align-content: start; gap: 2px; }
-  .repos .r { display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; padding: 9px 10px; border-radius: 6px; font-size: 13px; }
-  .repos .r.is-on { background: rgb(255 255 255 / .07); }
-  .repos .r b { font-weight: 500; color: #e9edf3; } .repos .r time { color: #8891a1; }
-  .repos .r span { grid-column: 1 / -1; color: #8891a1; }
-  .session { display: grid; align-content: start; gap: 6px; padding: 16px 20px; font: 400 13px/1.6 var(--font-mono); min-width: 0; }
-  .session p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #b7c0ce; }
+  /* hero media: the dealt painterly ground with a terminal on it; three tabs, one per project, each a real run */
+  .hero--split .hero__media { position: relative; display: grid; place-items: center; padding: var(--s-6); overflow: hidden; border-radius: var(--r-card, 8px); background: radial-gradient(120% 70% at 50% 120%, #1d3350 0 45%, transparent 46%), linear-gradient(#0f1a2b, #142a44 70%, #1b3a5c); }
+  .term { position: relative; z-index: 1; width: 100%; background: #10141d; color: #e9edf3; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .8); }
+  .term__tabs { position: relative; padding: 8px; gap: 4px; border-bottom: 1px solid rgb(255 255 255 / .07); flex-wrap: nowrap; }
+  .term__tabs .tab { position: relative; z-index: 1; }
+  .session { display: grid; align-content: start; gap: 4px; height: 330px; box-sizing: border-box; padding: 18px 20px 0; font: 400 13px/1.6 var(--font-mono); min-width: 0; position: relative; }
+  .session[hidden] { display: none; }
+  .session p { margin: 0; white-space: pre; overflow: hidden; text-overflow: ellipsis; color: #b7c0ce; }
   .session .cmd { color: #e9edf3; } .session .cmd::before { content: "$ "; color: #5ab9fc; }
-  .session .ok { color: #7fd4a0; }
+  .session .ok { color: #7fd4a0; } .session .warn { color: #f0c36b; } .session .note { color: #8891a1; }
   .session .gap { margin-top: 8px; }
-  @media (max-width: 639px) { .term__body { grid-template-columns: 1fr; } .repos { display: none; } .term__bar .sp ~ span { display: none; } .session { font-size: 12px; padding: 12px 14px; } }
+  .session .foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid rgb(255 255 255 / .07); font: 400 13px/1.4 var(--font-text); color: #8891a1; white-space: normal; }
+  .session .foot a { color: #e9edf3; }
+  .hero__facts { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-6) 0 0; padding: 0; list-style: none; border: 0; }
+  .hero__facts li { font: 500 13px/1 var(--font-mono); color: var(--muted); padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; }
+  .hero__facts b { color: var(--ink); font-weight: 500; }
+  .hero__text .hero__lead { color: var(--ink); }
+  @media (max-width: 1023px) { .hero--split .hero__media { flex: none; height: auto; place-items: start stretch; } }
+  @media (max-width: 639px) { .hero--split .hero__media { padding: 0; background: none; } .hero__facts { display: none; } .term__tabs { padding: 6px; } .session { font-size: 11.5px; padding: 12px 14px 0; gap: 2px; height: 226px; } .session .gap { margin-top: 6px; } .session .foot { padding: 9px 14px; } }
 
   /* app-frame (sections-library.md, app-frame): the commit list beside the open isolation check */
   .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
@@ -96,9 +97,6 @@
 
   /* three commit cards across from 1024, text beside the panel on a tablet, stacked on a phone */
   #activity .panel { --p-h: 340px; }
-  .hero__c .hero__lead { color: var(--ink); }
-  .hero__window .loop-pause:focus-visible { box-shadow: 0 0 0 2px #0a0d14, 0 0 0 4px #5ab9fc; }
-  @media (max-width: 639px) { .session p:nth-of-type(6) { display: none; } }
   .stat-cards > .card { grid-column: 1 / -1; }
   @media (min-width: 1024px) { .stat-cards > .card { grid-column: auto / span 4; } }
   @media (min-width: 640px) and (max-width: 1023px) {
@@ -113,7 +111,7 @@
 </head>
 <body>
 <!-- type: software (a senior engineer's own open-source developer tools for AI agents)
-     deal: hero centred, nav nav-mega, close close-type, footer footer-dark, rhythm surface-pairs, buttons pill, mark dots,
+     deal: hero split (chosen over the dealt centred hero from a prototype round), nav nav-mega, close close-type, footer footer-dark, rhythm surface-pairs, buttons pill, mark dots,
            palette blue-black-cornflower, type bricolage, radius sharp, effect painterly-landscape (hero window), grounds none
      moments: liquid-type (#principle, statement), line-carries-colour (#scoutflow, ground-surface)
      projects: only original, non-fork repositories with commits in the last 90 days (scripts/activity.mjs) -->
@@ -157,32 +155,50 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__c">
-        <a class="pill" href="#worldtree"><span>WorldTree v0.1.0 is out</span><span class="muted">See what it does</span></a>
-        <h1 id="hero-h" aria-label="Developer tools for AI coding agents"><span class="ly-mark" aria-hidden="true"></span> Developer tools for AI coding agents</h1>
-        <p class="hero__lead">I’m Mrinmoy Kumar Das, a senior backend engineer in Chennai. I build open-source tools that test AI agents and stop parallel agents sharing one database.</p>
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Developer tools for running AI agents safely</h1>
+        <p class="hero__lead">I’m Mrinmoy Kumar Das, a senior backend engineer in Chennai. After seven years on Citi’s payment systems, I build open-source tools that isolate and test AI agents.</p>
         <div class="btn-row"><a class="btn btn--primary" href="mailto:mrinmoy03das@gmail.com">Email Mrinmoy</a><a class="btn btn--secondary" href="https://github.com/iam-mkd">See the code on GitHub</a></div>
+        <ul class="hero__facts" aria-label="Project facts"><li><b>3</b> active repositories</li><li><b>%%activity:all:commits%%</b> commits</li><li>WorldTree <b>v0.1.0</b></li></ul>
       </div>
-      <div class="hero__window" data-fx="painterly-landscape" data-fx-seed="7" role="img" aria-label="A terminal starting two isolated WorldTree worlds and proving they share no data">
-        <div class="ly-piece term" aria-hidden="true">
-          <div class="term__bar"><span class="term__dots"><i></i><i></i><i></i></span><span><b>~/agents</b> · zsh</span><span class="sp"></span><span>Docker Compose · Postgres · Redis</span></div>
-          <div class="term__body">
-            <div class="repos">
-              <div class="r is-on"><b>WorldTree</b><time>Go</time><span>v0.1.0 · runtimes for agents</span></div>
-              <div class="r"><b>RunWeave</b><time>Python</time><span>v0.1.1 · tests for agents</span></div>
-              <div class="r"><b>ScoutFlow</b><time>Python</time><span>30 graded cases</span></div>
-            </div>
-            <div class="session" data-ly-steps="900">
-              <p class="cmd">worldtree up ../agent-a</p>
-              <p class="ok">world 094eee10 ready: postgres *:29727</p>
-              <p class="cmd gap" data-step>worldtree up ../agent-b</p>
-              <p class="ok" data-step>world 685b5880 ready: postgres *:27750</p>
-              <p class="cmd gap" data-step>worldtree doctor --prove</p>
-              <p data-step>postgres  ok  a token written in each is absent in the other</p>
-              <p class="ok" data-step>isolation proved for 2 world(s)</p>
-            </div>
+      <div class="hero__media span-6 start-7" data-fx="painterly-landscape" data-fx-seed="7">
+        <div class="ly-piece term">
+          <div class="tabs term__tabs" role="tablist" aria-label="Projects">
+            <button class="tab" role="tab" type="button" id="t-wt" aria-selected="true" aria-controls="run-wt">WorldTree</button>
+            <button class="tab" role="tab" type="button" id="t-rw" aria-selected="false" aria-controls="run-rw">RunWeave</button>
+            <button class="tab" role="tab" type="button" id="t-sf" aria-selected="false" aria-controls="run-sf">ScoutFlow</button>
+          </div>
+          <div class="session" id="run-wt" role="tabpanel" aria-labelledby="t-wt">
+            <p class="cmd">worldtree up ../agent-a</p>
+            <p class="ok">world 094eee10 ready: postgres *:29727</p>
+            <p class="cmd gap">worldtree up ../agent-b</p>
+            <p class="ok">world 685b5880 ready: postgres *:27750</p>
+            <p class="cmd gap">worldtree doctor --prove</p>
+            <p>postgres  ok  a token written in each is absent in the other</p>
+            <p class="ok">isolation proved for 2 world(s)</p>
+            <p class="foot"><span>Go, v0.1.0</span><a href="#worldtree">How WorldTree works</a></p>
+          </div>
+          <div class="session" id="run-rw" role="tabpanel" aria-labelledby="t-rw" hidden>
+            <p class="cmd">runweave init my-agent</p>
+            <p class="cmd gap">runweave eval</p>
+            <p>word-count on smoke: 4/4 cases passed (100%), p95 6.5 ms, 0 tokens, $0</p>
+            <p class="ok">Gates passed.</p>
+            <p class="note gap">offline, no API key; exits 1 when a gate fails</p>
+            <p class="cmd gap">runweave bench --fault-profile chaos</p>
+            <p class="note">concurrency 1, 4 and 16, 32 runs each</p>
+            <p class="foot"><span>Python, v0.1.1 on PyPI</span><a href="#runweave">How RunWeave works</a></p>
+          </div>
+          <div class="session" id="run-sf" role="tabpanel" aria-labelledby="t-sf" hidden>
+            <p class="cmd">python scripts/evaluate_live_llm.py</p>
+            <p class="ok">intent and constraints       8/8</p>
+            <p class="ok">ranking and value score      6/6</p>
+            <p class="warn">tool selection               2/6</p>
+            <p class="warn">edge cases                   1/4</p>
+            <p class="warn">grounding in scraped prices  1/6</p>
+            <p class="gap">live model: 18/30 (60.0%)</p>
+            <p class="foot"><span>Python, 30 graded cases</span><a href="#scoutflow">How ScoutFlow is graded</a></p>
           </div>
         </div>
       </div>

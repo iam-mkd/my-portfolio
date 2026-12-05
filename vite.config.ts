@@ -50,6 +50,8 @@ function activity(): Plugin {
         )
         .replace(/%%activity:axis:(\d)%%/g, (_, i) => weekStart(i === '0' ? 0 : Math.floor(data.weeks / 2)))
         .replace(/%%activity:(\w+):(\w+)%%/g, (whole, name, field) => {
+          if (name === 'all' && field === 'commits')
+            return String(Object.values(data.repos).reduce((n, r) => n + r.commits, 0))
           const r = data.repos[name]
           if (!r) throw new Error(`activity: ${name} is not in src/activity.json (no commit in 90 days, or a fork)`)
           const total = r.weekly.reduce((a, b) => a + b, 0)
