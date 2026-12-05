@@ -1,8 +1,8 @@
 # Mrinmoy Kumar Das, portfolio
 
-Personal site built with React 19, TypeScript, Vite and Motion.
+A one-page site for the developer tools I'm building for AI agents. It shows only projects that are original work and still active: [WorldTree](https://github.com/iam-mkd/WorldTree), [RunWeave](https://github.com/iam-mkd/RunWeave) and [ScoutFlow](https://github.com/iam-mkd/ScoutFlow). Practice projects and forks stay on GitHub.
 
-The hero is a distributed trace of my stack: each span is a part of what I work on, and hovering or tabbing to a span shows its attributes. Press `Ctrl K` (or `⌘ K`) anywhere for a command menu.
+The page is static HTML (`index.html`) built with Vite. Its design system lives in `public/assets` and comes from the tasteskill design kit (`.agents/skills/design-taste-frontend`).
 
 ## Run it
 
@@ -13,21 +13,27 @@ npm run dev
 
 Open http://localhost:5173.
 
-## Edit content
+## Commit activity
 
-All personal content lives in [`src/content.ts`](src/content.ts): profile, experience and case studies, skills, projects and the "Recently" updates. The hero trace is in [`src/trace.ts`](src/trace.ts). The résumé PDF is `public/Mrinmoy-Kumar-Das-Resume.pdf`; replace the file to update it.
+The activity charts and the WorldTree commit list come from each repository's real git history:
 
-To add a LinkedIn post to "Recently", add an entry to `updates` with `source: 'LinkedIn'`.
+```bash
+npm run activity
+```
+
+This clones each repository, counts commits by week for the last 13 weeks and writes `src/activity.json`. A repository is left out when it is a fork, is archived or has had no commit in 90 days. The build then fills the `%%activity:...%%` placeholders in `index.html` from that file. Run it before each deploy.
+
+To add a project, add it to `REPOS` in `scripts/activity.mjs` and give it a section in `index.html`.
 
 ## Scripts
 
-| Command           | What it does                    |
-| ----------------- | ------------------------------- |
-| `npm run dev`     | Start the dev server            |
-| `npm run build`   | Type-check and build to `dist/` |
-| `npm run preview` | Serve the production build      |
-| `npm run lint`    | Lint with oxlint                |
-| `npm run format`  | Format with Prettier            |
+| Command            | What it does                                   |
+| ------------------ | ---------------------------------------------- |
+| `npm run dev`      | Start the dev server                           |
+| `npm run build`    | Build to `dist/`                               |
+| `npm run preview`  | Serve the production build                     |
+| `npm run activity` | Refresh commit data from GitHub                |
+| `npm run format`   | Format with Prettier                           |
 
 ## Deploy
 
