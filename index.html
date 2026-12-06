@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="pill" data-motion>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sage" data-buttons="pill" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,13 +11,13 @@
 <meta property="og:image" content="/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0d14">
+<meta name="theme-color" content="#0a0a0a">
 <!-- <link rel="canonical" href="https://portfolio.mrinmoydas.dev/"> -->
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Figtree:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/system.css">
 <link rel="stylesheet" href="/assets/ui/cards.css">
 <link rel="stylesheet" href="/assets/motion/motion.css">
@@ -26,17 +26,16 @@
 <link rel="stylesheet" href="/assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
-  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
-  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
-  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-text: "Figtree", system-ui, sans-serif;
-  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
-  --display-stretch: 96%;
+  --p-bg: #0a0a0a; --p-surface: #141414; --p-ink: #f2f2f2; --p-muted: #8f8f8f;
+  --p-accent: #c6ff3d; --p-accent-ink: #0a0a0a; --p-action: #c6ff3d; --p-action-ink: #0a0a0a;
+  --p-inv-bg: #f2f2f2; --p-inv-surface: #e0e0e0; --p-inv-ink: #0a0a0a; --p-inv-muted: #5c5c5c;
+  --p-inv-accent: #0a0a0a; --p-inv-accent-ink: #f2f2f2; --p-inv-action: #c6ff3d; --p-inv-action-ink: #0a0a0a;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
 }
 </style>
 <link rel="stylesheet" href="/assets/ui/base.css">
@@ -53,9 +52,9 @@
 <link rel="modulepreload" href="/assets/moments/line-carries-colour/moment.js">
 <!-- page CSS: only what sits inside a visual, and one --p-h per card group -->
 <style>
-  /* hero media: the dealt painterly ground with a terminal on it; three tabs, one per project, each a real run */
-  .hero--split .hero__media { position: relative; display: grid; place-items: center; padding: var(--s-6); overflow: hidden; border-radius: var(--r-card, 8px); background: radial-gradient(120% 70% at 50% 120%, #1d3350 0 45%, transparent 46%), linear-gradient(#0f1a2b, #142a44 70%, #1b3a5c); }
-  .term { position: relative; z-index: 1; width: 100%; background: #10141d; color: #e9edf3; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .8); }
+  /* hero media: a lime halftone sphere on black with a terminal on it; three tabs, one per project, each a real run */
+  .hero--split .hero__media { position: relative; display: grid; place-items: center; padding: var(--s-6); overflow: hidden; border-radius: var(--r-card, 8px); background: #0a0a0a; box-shadow: 0 0 0 1px #1f1f1f inset; }
+  .term { position: relative; z-index: 1; width: 100%; background: #141414; color: #f2f2f2; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .8); }
   /* hero tabs (page script below): an ink copy of the row, clipped to the chosen tab, so each label is
      its final colour at every frame of the slide; clip-path transitions retarget mid-slide */
   .term__tabs { position: relative; display: flex; gap: 4px; padding: 8px; border-bottom: 1px solid rgb(255 255 255 / .07); }
@@ -72,14 +71,14 @@
   .session { display: grid; align-content: start; gap: 4px; height: 330px; box-sizing: border-box; padding: 18px 20px 0; font: 400 13px/1.6 var(--font-mono); min-width: 0; position: relative; }
   .session[hidden] { display: none; }
   .session p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #b7c0ce; }
-  .session .cmd { color: #e9edf3; } .session .cmd::before { content: "$ "; color: #5ab9fc; }
+  .session .cmd { color: #e9edf3; } .session .cmd::before { content: "$ "; color: var(--accent); }
   .session .ok { color: #7fd4a0; } .session .warn { color: #f0c36b; } .session .note { color: #8891a1; }
   .session .gap { margin-top: 8px; }
   .session .foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid rgb(255 255 255 / .07); font: 400 13px/1.4 var(--font-text); color: #8891a1; white-space: normal; }
   .session .foot a { color: #e9edf3; }
   .hero__facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); margin: var(--s-6) 0 0; padding: 0; list-style: none; }
   .hero__facts li { font: 500 13px/1.4 var(--font-mono); color: var(--muted); }
-  .hero__facts b { color: var(--ink); font-weight: 500; }
+  .hero__facts b { color: var(--accent); font-weight: 500; }
   .hero__text .hero__lead { color: var(--ink); }
   @media (max-width: 1023px) { .hero--split .hero__media { flex: none; height: auto; place-items: start stretch; } }
   /* on a tablet the run takes the height the hero leaves, so the hero ends on its screen's foot */
@@ -109,6 +108,8 @@
 
   /* three commit cards across from 1024, text beside the panel on a tablet, stacked on a phone */
   #activity .panel { --p-h: 400px; }
+  /* a short laptop (1366x768, 1280x800, 1536x864): the panels give up height so the cards end on the screen's foot */
+  @media (min-width: 1280px) { #activity .panel { --p-h: min(400px, calc(100svh - 500px)); } }
   .stat-cards > .card { grid-column: 1 / -1; }
   @media (min-width: 1024px) { .stat-cards > .card { grid-column: auto / span 4; } }
   @media (min-width: 640px) and (max-width: 1023px) {
@@ -123,6 +124,8 @@
   #about .about__bio p { text-wrap: pretty; }
   #about .rows a { color: var(--ink); }
   #about .rows__value { white-space: normal; max-width: 26ch; }
+  /* on a desktop the facts take the room the screen gives (the checker's sparse finding at 1440) */
+  @media (min-width: 1024px) { #about .rows > li { padding-block: var(--s-5); } #about .rows > li:first-child { padding-top: 0; } #about .rows { font-size: 17px; } }
   @media (max-width: 1023px) { #about .rows { margin-top: var(--s-7); } }
   /* experience: one entry per row, the dates in a narrow mono column, hairlines between */
   .xp { display: grid; margin: 0; padding: 0; list-style: none; }
@@ -191,9 +194,11 @@
     #contact .footer__legal { gap: var(--s-2); padding-top: var(--s-4); }
   }
   #scoutflow .grid > .frame { align-self: stretch; }
-  /* a lit sky ground under the dark chat card (the hero's landscape colours), so the card stands off it */
-  #scoutflow .grid > .frame { background: linear-gradient(170deg, #7d9bbd, #b4c8dc); }
+  /* a lime ground under the dark chat card, so the card stands off it */
+  #scoutflow .grid > .frame { background: linear-gradient(170deg, #c6ff3d, #a3d926); }
   @media (min-width: 1024px) { #scoutflow .grid > .frame { height: 100%; min-height: 0; } }
+  /* on a phone the results and the chat card size to their content, so the section grows rather than clip the card */
+  @media (max-width: 639px) { #scoutflow > .wrap > .grid.fill { flex: none; } }
   @media (max-width: 639px) { #scoutflow .grid > .frame { --ratio: 56%; } #scoutflow .rows > li { padding-block: var(--s-3); } #scoutflow .rows > li:first-child { padding-top: 0; } #scoutflow .frame .stage > .at-rise { --ay: 2px; } }
   .app .ui-avatar { color: color-mix(in oklab, var(--u-ink) 88%, transparent); }
   .app :is(.ui-win__st, .ui-win__age) { color: var(--u-text-2); }
@@ -206,12 +211,19 @@
   @media (min-width: 1024px) { #scoutflow { padding-bottom: 117px; } }
   .nav__link[aria-current="location"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
   @media (max-width: 639px) { #activity .panel { --p-h: 293px; } }
+  /* the statement section is the one full-lime band: ink on lime */
+  #principle { background: var(--p-accent); color: var(--p-accent-ink); --bg: var(--p-accent); --ink: var(--p-accent-ink); --muted: color-mix(in oklab, var(--p-accent-ink) 72%, var(--p-accent)); --line: color-mix(in oklab, var(--p-accent-ink) 22%, transparent); }
+  #about .rows a { color: var(--accent); }
+  /* Geist sets wider than the old face: the Commits heading keeps its two lines */
+  #activity .section-head { max-width: 980px; }
+  /* the lit grounds behind the commit cards: dark on this black page, lime as their accent */
+  html[data-ground] { --ground-bg: #1a1a1a; --ground-surface: #222222; --ground-ink: #f2f2f2; --ground-muted: #8f8f8f; --ground-accent: #c6ff3d; }
 </style>
 </head>
 <body>
 <!-- type: software (a senior engineer's own open-source developer tools for AI agents)
      deal: hero split (chosen over the dealt centred hero from a prototype round), nav nav-mega, close close-type, footer footer-dark, rhythm surface-pairs, buttons pill, mark dots,
-           palette blue-black-cornflower, type bricolage, radius sharp, effect painterly-landscape (hero window), grounds none
+           palette black with acid lime #c6ff3d (owner's pick from accent drafts), type geist, radius sharp, effect halftone-screen in lime (hero window), grounds none
      moments: liquid-type (#principle, statement), line-carries-colour (#scoutflow, ground-surface)
      projects: only original, non-fork repositories with commits in the last 90 days (scripts/activity.mjs) -->
 
@@ -263,7 +275,7 @@
         <div class="btn-row"><a class="btn btn--primary" href="mailto:mrinmoy03das@gmail.com">Email Mrinmoy</a><a class="btn btn--secondary" href="https://github.com/iam-mkd">See the code on GitHub</a></div>
         <ul class="hero__facts" aria-label="Project facts"><li><b>3</b> active repositories</li><li><b>%%activity:all:commits%%</b> commits</li><li>WorldTree <b>v0.1.0</b></li></ul>
       </div>
-      <div class="hero__media span-6 start-7" data-fx="painterly-landscape" data-fx-seed="7">
+      <div class="hero__media span-6 start-7" data-fx="halftone-screen" data-fx-seed="7" data-fx-palette='{"bg":"#0a0a0a","surface":"#141414","ink":"#c6ff3d","accent":"#c6ff3d"}'>
         <div class="ly-piece term">
           <div class="term__tabs" role="tablist" aria-label="Projects">
             <button class="tab" role="tab" type="button" id="t-wt" aria-selected="true" aria-controls="run-wt">WorldTree</button>
