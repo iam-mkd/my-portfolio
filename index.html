@@ -70,16 +70,17 @@
   .term__ink.is-sliding { transition: clip-path 240ms cubic-bezier(0.77, 0, 0.175, 1); }
   .session { display: grid; align-content: start; gap: 4px; height: 330px; box-sizing: border-box; padding: 18px 20px 0; font: 400 13px/1.6 var(--font-mono); min-width: 0; position: relative; }
   .session[hidden] { display: none; }
-  .session p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #b7c0ce; }
-  .session .cmd { color: #e9edf3; } .session .cmd::before { content: "$ "; color: var(--accent); }
-  .session .ok { color: #7fd4a0; } .session .warn { color: #f0c36b; } .session .note { color: #8891a1; }
+  .session p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #a6a6a6; }
+  .session .cmd { color: var(--ink); } .session .cmd::before { content: "$ "; color: var(--accent); }
+  .session .ok { color: var(--accent); } .session .warn { color: #f0c36b; } .session .note { color: var(--muted); }
   .session .gap { margin-top: 8px; }
-  .session .foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid rgb(255 255 255 / .07); font: 400 13px/1.4 var(--font-text); color: #8891a1; white-space: normal; }
-  .session .foot a { color: #e9edf3; }
+  .session .foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid rgb(255 255 255 / .07); font: 400 13px/1.4 var(--font-text); color: var(--muted); white-space: normal; }
+  .session .foot a { color: var(--ink); }
   .hero__facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); margin: var(--s-6) 0 0; padding: 0; list-style: none; }
   .hero__facts li { font: 500 13px/1.4 var(--font-mono); color: var(--muted); }
   .hero__facts b { color: var(--accent); font-weight: 500; }
   .hero__text .hero__lead { color: var(--ink); }
+  @media (min-width: 1024px) { .hero--split .hero__text { align-self: center; } }
   @media (max-width: 1023px) { .hero--split .hero__media { flex: none; height: auto; place-items: start stretch; } }
   /* on a tablet the run takes the height the hero leaves, so the hero ends on its screen's foot */
   @media (min-width: 640px) and (max-width: 1023px) and (min-height: 1100px) { .session { height: 454px; } }
@@ -194,8 +195,10 @@
     #contact .footer__legal { gap: var(--s-2); padding-top: var(--s-4); }
   }
   #scoutflow .grid > .frame { align-self: stretch; }
-  /* a lime ground under the dark chat card, so the card stands off it */
-  #scoutflow .grid > .frame { background: linear-gradient(170deg, #c6ff3d, #a3d926); }
+  /* a black well under the chat card, one surface step below the section, with a hairline; the statement band is the one lime area */
+  #scoutflow .grid > .frame { background: var(--p-bg); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent); }
+  /* the agent's mark: a plain ink disc with the product's initial, not the stock spark */
+  #scoutflow .ui-agent::after { content: "S"; inset: 0; display: grid; place-items: center; background: none; -webkit-mask: none; mask: none; color: var(--u-bg); font: 600 11px/1 var(--font-text); }
   @media (min-width: 1024px) { #scoutflow .grid > .frame { height: 100%; min-height: 0; } }
   /* on a phone the results and the chat card size to their content, so the section grows rather than clip the card */
   @media (max-width: 639px) { #scoutflow > .wrap > .grid.fill { flex: none; } }
@@ -213,10 +216,18 @@
   @media (max-width: 639px) { #activity .panel { --p-h: 293px; } }
   /* the statement section is the one full-lime band: ink on lime */
   #principle { background: var(--p-accent); color: var(--p-accent-ink); --bg: var(--p-accent); --ink: var(--p-accent-ink); --muted: color-mix(in oklab, var(--p-accent-ink) 72%, var(--p-accent)); --line: color-mix(in oklab, var(--p-accent-ink) 22%, transparent); }
+  @media (min-width: 1024px) {
+    #principle > .wrap { height: 100%; display: flex; flex-direction: column; }
+    #principle .section-head { flex: 1; display: flex; flex-direction: column; }
+    #principle .section-head > .rows { margin-top: auto; }
+  }
   #about .rows a { color: var(--accent); }
   /* Geist sets wider than the old face: the Commits heading keeps its two lines */
   #activity .section-head { max-width: 980px; }
   /* the lit grounds behind the commit cards: dark on this black page, lime as their accent */
+  #activity .panel { background-image: none; background-color: #141414; }
+  /* the stat card runs off the panel's foot (the fragment's fill mode), so the bars take the panel's height */
+  #activity .stage > .at-rise { bottom: 0; }
   html[data-ground] { --ground-bg: #1a1a1a; --ground-surface: #222222; --ground-ink: #f2f2f2; --ground-muted: #8f8f8f; --ground-accent: #c6ff3d; }
 </style>
 </head>
@@ -491,7 +502,7 @@
           <p>Go CLI, installed with Homebrew. Last commit %%activity:WorldTree:lastLong%%.</p>
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:32px" data-ui-loop>
-              <div class="ui ui-panel ui-stat" data-ui="stat" data-from="0" data-to="%%activity:WorldTree:total%%" data-values="%%activity:WorldTree:values%%" data-prev="%%activity:WorldTree:zeros%%">
+              <div class="ui ui-panel ui-stat is-fill" data-ui="stat" data-from="0" data-to="%%activity:WorldTree:total%%" data-values="%%activity:WorldTree:values%%" data-prev="%%activity:WorldTree:zeros%%">
                 <div class="ui-stat__head">
                   <div class="ui-stat__top"><span class="ui-stat__label">WorldTree commits</span></div>
                   <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>%%activity:WorldTree:total%%</span><span class="ui-stat__sub">by week</span></div>
@@ -508,7 +519,7 @@
           <p>Python harness, v0.1.1. Last commit %%activity:RunWeave:lastLong%%.</p>
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:32px">
-              <div class="ui ui-panel ui-stat" data-ui="stat" data-from="0" data-to="%%activity:RunWeave:total%%" data-values="%%activity:RunWeave:values%%" data-prev="%%activity:RunWeave:zeros%%">
+              <div class="ui ui-panel ui-stat is-fill" data-ui="stat" data-from="0" data-to="%%activity:RunWeave:total%%" data-values="%%activity:RunWeave:values%%" data-prev="%%activity:RunWeave:zeros%%">
                 <div class="ui-stat__head">
                   <div class="ui-stat__top"><span class="ui-stat__label">RunWeave commits</span></div>
                   <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>%%activity:RunWeave:total%%</span><span class="ui-stat__sub">by week</span></div>
@@ -525,7 +536,7 @@
           <p>Python agent, 30 graded cases. Last commit %%activity:ScoutFlow:lastLong%%.</p>
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:32px">
-              <div class="ui ui-panel ui-stat" data-ui="stat" data-from="0" data-to="%%activity:ScoutFlow:total%%" data-values="%%activity:ScoutFlow:values%%" data-prev="%%activity:ScoutFlow:zeros%%">
+              <div class="ui ui-panel ui-stat is-fill" data-ui="stat" data-from="0" data-to="%%activity:ScoutFlow:total%%" data-values="%%activity:ScoutFlow:values%%" data-prev="%%activity:ScoutFlow:zeros%%">
                 <div class="ui-stat__head">
                   <div class="ui-stat__top"><span class="ui-stat__label">ScoutFlow commits</span></div>
                   <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>%%activity:ScoutFlow:total%%</span><span class="ui-stat__sub">by week</span></div>

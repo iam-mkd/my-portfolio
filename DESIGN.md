@@ -17,10 +17,11 @@ Rules the owner of this portfolio has set or confirmed. Follow them when buildin
 
 ## Colour
 
-- **The page is black (`#0a0a0a`, surfaces `#141414`) with one accent, acid lime `#c6ff3d`, and ink `#0a0a0a` on lime. Lime marks actions and proof: buttons, the `$` prompts, the hero's numbers, links, the hero's halftone sphere, the statement band and the ScoutFlow frame. No second accent, and no blue left over from the old palette.**
+- **The page is black (`#0a0a0a`, surfaces `#141414`) with one accent, acid lime `#c6ff3d`, and ink `#0a0a0a` on lime. Lime marks actions and proof: buttons, the `$` prompts and passing lines in the terminal, the hero's numbers, links, the hero's halftone sphere and the statement band. The statement band is the only full lime area; other grounds (the ScoutFlow frame, the commit cards) stay dark with no lime wash. No second accent (terminal output is grey, with passes in lime and warnings in amber), no blue left over from the old palette, and no sparkle icons.**
   Why: the owner wanted a dark site with a neon accent and picked acid lime over electric blue, cyan, green, pink, orange, yellow and red; it has the highest contrast on black (16.8:1) and reads as terminal output.
   Check: no hex colour in `index.html` outside the `:root` block, the terminal and the lime grounds; the lit card grounds (`--ground-*`) stay dark.
   <!-- 2026-12-06: compared eight accents on black; "Acid lime is the best color out of all the designs you have made so far". -->
+  <!-- 2026-12-06: approved the unslop polish pass ("Apply all fixes"): ScoutFlow frame dark, lime washes and the mint terminal green removed. -->
 
 ## Motion
 
