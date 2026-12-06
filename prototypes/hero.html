@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="pill">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype: hero variants on Cobalt flood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<style>
+:root {
+  --p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #5d6470;
+  --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
+  --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
+  --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --display-weight: 500; --display-tracking: -0.035em; --display-tracking-xl: -0.045em;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --blue: #1f2de6; --blue-deep: #1622b8;
+}
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-text); }
+
+/* the site's nav, trimmed to its look */
+.pnav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 32px; height: 72px; padding: 0 max(24px, calc((100vw - 1280px) / 2)); background: var(--bg); border-bottom: 1px solid var(--line); }
+.pnav b { font-weight: 500; font-size: 20px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+.pnav b i { width: 18px; height: 18px; background: radial-gradient(circle at 25% 25%, var(--blue) 0 3.5px, transparent 4px), radial-gradient(circle at 75% 25%, var(--blue) 0 3.5px, transparent 4px), radial-gradient(circle at 25% 75%, var(--blue) 0 3.5px, transparent 4px), radial-gradient(circle at 75% 75%, var(--blue) 0 3.5px, transparent 4px); }
+.pnav nav { display: flex; gap: 28px; font-size: 15px; }
+.pnav .btn { margin-left: auto; }
+@media (max-width: 760px) { .pnav nav { display: none; } }
+
+/* every variant is a full-screen blue hero with white ink */
+#stage > .hx { height: auto; --bg: var(--blue); --ink: #fff; --muted: #d3d6ff; --line: rgb(255 255 255 / .28); --action: #fff; --action-ink: var(--blue);
+  min-height: calc(100svh - 72px); box-sizing: border-box; background: var(--blue); color: #fff; padding: 56px max(24px, calc((100vw - 1280px) / 2)) 104px; display: grid; position: relative; overflow: hidden; }
+.hx h1 { font: var(--display-weight) clamp(44px, 5.6vw, 86px)/0.96 var(--font-display); letter-spacing: -0.045em; margin: 0; }
+.hx .lead { font-size: 19px; line-height: 1.5; max-width: 46ch; margin: 0; color: #fff; }
+.hx .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.hx .btn--secondary { background: rgb(255 255 255 / .16); color: #fff; }
+.hx .btn--primary { background: #fff; color: var(--blue); }
+.hx .facts { display: flex; gap: 24px; font: 500 13px/1.4 var(--font-mono); color: #d3d6ff; padding-top: 16px; border-top: 1px solid var(--line); margin: 0; list-style: none; padding-left: 0; }
+.hx .facts b { color: #fff; font-weight: 500; }
+
+/* the terminal, shared */
+.term { background: #10141d; color: #e9edf3; border-radius: 8px; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 40px 80px -30px rgb(0 0 30 / .7); overflow: hidden; font: 400 13px/1.6 var(--font-mono); }
+.term__bar { display: flex; gap: 4px; padding: 8px; border-bottom: 1px solid rgb(255 255 255 / .08); }
+.term__bar button { font: 500 13px/1 var(--font-text); color: #8891a1; background: none; border: 1px solid rgb(255 255 255 / .1); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: transform 160ms var(--ease-out); }
+.term__bar button[aria-selected="true"] { background: #e9edf3; color: #10141d; border-color: transparent; }
+.term__bar button:active { transform: scale(0.97); }
+.run { padding: 18px 20px; min-height: 236px; display: grid; align-content: start; gap: 4px; }
+.run p { margin: 0; white-space: pre-wrap; color: #b7c0ce; }
+.run .cmd { color: #e9edf3; } .run .cmd::before { content: "$ "; color: #7c86ff; }
+.run .ok { color: #7fd4a0; } .run .warn { color: #f0c36b; } .run .note { color: #8891a1; } .run .gap { margin-top: 8px; }
+.caret { display: inline-block; width: 8px; height: 1.1em; vertical-align: -2px; background: #e9edf3; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ── 1 Replay: a choreographed entrance, then the run types itself ── */
+.v-replay { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 64px; align-items: center; }
+.v-replay .text { display: grid; gap: 24px; }
+.v-replay .rise { opacity: 0; transform: translateY(var(--d, 16px)); animation: rise 600ms var(--ease-out) forwards; animation-delay: var(--t, 0ms); }
+.v-replay .settle { opacity: 0; transform: scale(0.96); animation: settle 700ms var(--ease-out) forwards; animation-delay: 320ms; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes settle { to { opacity: 1; transform: none; } }
+
+/* ── 2 Palette: the hero is a command palette you drive with the keyboard ── */
+.v-palette { justify-items: center; align-content: center; gap: 24px; text-align: center; }
+.v-palette .lead { margin-inline: auto; color: #e3e5ff; }
+.pal { width: min(920px, 100%); display: grid; grid-template-columns: 300px minmax(0, 1fr); text-align: left; background: #10141d; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 40px 80px -30px rgb(0 0 30 / .7); }
+.pal__side { border-right: 1px solid rgb(255 255 255 / .08); }
+.pal input { width: 100%; box-sizing: border-box; height: 52px; padding: 0 18px; background: transparent; border: 0; border-bottom: 1px solid rgb(255 255 255 / .08); color: #e9edf3; font: 400 15px var(--font-text); outline: none; }
+.pal input::placeholder { color: #6b7385; }
+.pal ul { list-style: none; margin: 0; padding: 6px; }
+.pal li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 10px 12px; border-radius: 8px; cursor: pointer; color: #e9edf3; font-size: 14px; }
+.pal li span { grid-column: 1; color: #8891a1; font-size: 13px; }
+.pal li kbd { grid-row: 1 / span 2; grid-column: 2; align-self: center; font: 500 11px var(--font-mono); color: #8891a1; border: 1px solid rgb(255 255 255 / .14); border-radius: 4px; padding: 3px 6px; }
+.pal li[aria-selected="true"] { background: rgb(124 134 255 / .18); }
+.pal .empty { padding: 12px; color: #8891a1; font-size: 14px; }
+.pal .run { min-height: 220px; font: 400 13px/1.6 var(--font-mono); color: #e9edf3; }
+.pal__hint { display: flex; gap: 16px; font: 500 12px var(--font-mono); color: #d3d6ff; }
+@media (max-width: 760px) { .pal { grid-template-columns: 1fr; } .pal__side { border-right: 0; border-bottom: 1px solid rgb(255 255 255 / .08); } }
+
+/* ── 3 Deck: the three runs are cards you throw to the back ── */
+.v-deck { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 64px; align-items: center; }
+.v-deck .text { display: grid; gap: 24px; }
+.deck { position: relative; height: 340px; margin-top: 40px; touch-action: pan-y; }
+.deck .term { position: absolute; inset: 0 0 auto 0; transform-origin: 50% 0; transition: transform 380ms var(--ease-out), opacity 380ms var(--ease-out); cursor: grab; user-select: none; }
+.deck .term.is-drag { transition: none; cursor: grabbing; }
+.deck .term .label { padding: 12px 20px; border-bottom: 1px solid rgb(255 255 255 / .08); display: flex; justify-content: space-between; font: 500 13px var(--font-text); }
+.deck .term .label span { color: #8891a1; }
+.deck__ctl { display: flex; align-items: center; gap: 12px; margin-top: 24px; font: 500 13px var(--font-mono); color: #d3d6ff; }
+.deck__ctl button { width: 44px; height: 44px; border-radius: 999px; border: 0; background: rgb(255 255 255 / .16); color: #fff; font-size: 18px; cursor: pointer; transition: transform 160ms var(--ease-out); }
+.deck__ctl button:active { transform: scale(0.95); }
+
+/* ── 4 Poster: three verbs set huge, each one a project ── */
+.v-poster { grid-template-rows: 1fr auto; gap: 40px; }
+.words { display: grid; align-content: center; }
+.words a { display: flex; align-items: baseline; gap: 24px; color: inherit; text-decoration: none; font: 500 clamp(64px, 11vw, 168px)/0.9 var(--font-display); letter-spacing: -0.06em; width: max-content; }
+.words a small { font: 500 14px var(--font-mono); letter-spacing: 0; color: #d3d6ff; }
+.words a .w { background: linear-gradient(#fff, #fff) 0 100% / 0 6px no-repeat; transition: background-size 300ms var(--ease-out); padding-bottom: 6px; }
+.words a:is(:hover, :focus-visible, [aria-current="true"]) .w { background-size: 100% 6px; }
+.words a:not([aria-current="true"]) { color: rgb(255 255 255 / .42); }
+.words a { transition: color 200ms var(--ease-out); }
+.poster__foot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: end; }
+.poster__foot .text { display: grid; gap: 20px; }
+.poster__run { position: absolute; right: max(24px, calc((100vw - 1280px) / 2)); top: 72px; width: min(520px, 42vw); }
+
+@media (max-width: 900px) {
+  .v-replay, .v-deck, .poster__foot { grid-template-columns: 1fr; row-gap: 40px; }
+  .poster__run { position: static; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v-replay .rise, .v-replay .settle { animation: none; opacity: 1; transform: none; }
+  .deck .term, .words a .w, .words a { transition: none; }
+  .caret { animation: none; }
+}
+
+/* ── the picker: PICKER.md, verbatim ── */
+.proto-picker { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 2147483647; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(10, 10, 10, 0.82); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 8px 24px rgba(0, 0, 0, 0.24), 0 2px 6px rgba(0, 0, 0, 0.12); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; line-height: 1; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; }
+.proto-picker-highlight { position: absolute; top: 4px; left: 0; height: 28px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
+.proto-picker[data-ready] .proto-picker-highlight { transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1), width 250ms cubic-bezier(0.23, 1, 0.32, 1); }
+@media (prefers-reduced-motion: reduce) { .proto-picker[data-ready] .proto-picker-highlight { transition: none; } }
+.proto-picker-item { position: relative; display: flex; align-items: center; height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: rgba(255, 255, 255, 0.55); font: inherit; cursor: pointer; transition: color 150ms ease-out, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+@media (hover: hover) and (pointer: fine) { .proto-picker-item:hover { color: rgba(255, 255, 255, 0.85); } }
+.proto-picker-item:active { transform: scale(0.97); }
+.proto-picker-item:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.4); outline-offset: 2px; }
+.proto-picker-item[data-active] { color: #fff; }
+.proto-picker-divider { width: 1px; height: 16px; margin: 0 4px; background: rgba(255, 255, 255, 0.12); }
+.proto-picker-replay { padding: 0 10px; font-size: 14px; }
+.proto-picker[data-position="top"] { bottom: auto; top: 24px; }
+</style>
+</head>
+<body>
+<header class="pnav"><b><i></i>Mrinmoy Das</b><nav><span>Projects</span><span>About</span><span>Experience</span><span>Skills</span></nav><a class="btn btn--primary" href="mailto:mrinmoy03das@gmail.com">Email Mrinmoy</a></header>
+<main id="stage"></main>
+
+<nav class="proto-picker" aria-label="Prototype variants">
+  <span class="proto-picker-highlight" aria-hidden="true"></span>
+  <button class="proto-picker-item" data-active aria-current="true">Replay</button>
+  <button class="proto-picker-item">Palette</button>
+  <button class="proto-picker-item">Deck</button>
+  <button class="proto-picker-item">Poster</button>
+  <span class="proto-picker-divider" aria-hidden="true"></span>
+  <button class="proto-picker-item proto-picker-replay" aria-label="Replay animation (R)">↻</button>
+</nav>
+
+<script>
+// The three real runs from the site's hero terminal.
+const RUNS = [
+  { id: 'wt', name: 'WorldTree', verb: 'Isolate', what: 'A runtime for each agent', meta: 'Go, v0.1.0', lines: [
+    ['cmd', 'worldtree up ../agent-a'], ['ok', 'world 094eee10 ready: postgres *:29727'],
+    ['cmd gap', 'worldtree up ../agent-b'], ['ok', 'world 685b5880 ready: postgres *:27750'],
+    ['cmd gap', 'worldtree doctor --prove'], ['', 'postgres  ok  a token written in each is absent in the other'], ['ok', 'isolation proved for 2 world(s)'] ] },
+  { id: 'rw', name: 'RunWeave', verb: 'Test', what: 'Evals, load tests, faults', meta: 'Python, v0.1.1 on PyPI', lines: [
+    ['cmd', 'runweave init my-agent'], ['cmd gap', 'runweave eval'],
+    ['', 'word-count on smoke: 4/4 cases passed (100%), p95 6.5 ms, 0 tokens, $0'], ['ok', 'Gates passed.'],
+    ['note gap', 'offline, no API key; exits 1 when a gate fails'], ['cmd gap', 'runweave bench --fault-profile chaos'], ['note', 'concurrency 1, 4 and 16, 32 runs each'] ] },
+  { id: 'sf', name: 'ScoutFlow', verb: 'Grade', what: 'A graded shopping agent', meta: 'Python, 30 graded cases', lines: [
+    ['cmd', 'python scripts/evaluate_live_llm.py'], ['ok', 'intent and constraints       8/8'], ['ok', 'ranking and value score      6/6'],
+    ['warn', 'tool selection               2/6'], ['warn', 'edge cases                   1/4'], ['warn', 'grounding in scraped prices  1/6'], ['gap', 'live model: 18/30 (60.0%)'] ] },
+];
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const runHTML = r => r.lines.map(([c, t]) => `<p class="${c}">${esc(t)}</p>`).join('');
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LEAD = 'I’m Mrinmoy Kumar Das, a senior backend engineer in Chennai. After seven years on Citi’s payment systems, I build open-source tools that isolate and test AI agents.';
+const BTNS = '<div class="btns"><a class="btn btn--primary" href="mailto:mrinmoy03das@gmail.com">Email Mrinmoy</a><a class="btn btn--secondary" href="https://github.com/iam-mkd">See the code on GitHub</a></div>';
+const FACTS = '<ul class="facts"><li><b>3</b> active repositories</li><li><b>135</b> commits</li><li>WorldTree <b>v0.1.0</b></li></ul>';
+const tabs = sel => `<div class="term__bar" role="tablist">${RUNS.map((r, i) => `<button role="tab" aria-selected="${i === sel}" data-i="${i}">${r.name}</button>`).join('')}</div>`;
+
+let cleanup = () => {};
+const variants = [
+  // 1 Replay — motion. Lead: the headline (travels furthest). Support: lead, buttons. The terminal settles,
+  // then types its first run once; tab switches afterwards are instant (tabs are high-frequency).
+  () => `<section class="hx v-replay" data-v="replay">
+    <div class="text">
+      <h1><span class="rise" style="--t:0ms;--d:28px;display:block">Developer tools for</span><span class="rise" style="--t:90ms;--d:28px;display:block">running AI agents safely</span></h1>
+      <p class="lead rise" style="--t:180ms;--d:12px">${LEAD}</p>
+      <div class="rise" style="--t:250ms;--d:8px">${BTNS}</div>
+      <div class="rise" style="--t:300ms;--d:0px">${FACTS}</div>
+    </div>
+    <div class="term settle">${tabs(0)}<div class="run" aria-live="polite"></div></div>
+  </section>`,
+  // 2 Palette — interaction model. The hero works like a command palette: type to filter, arrows to move,
+  // the run on the right swaps instantly. Nothing staggers: it is keyboard UI.
+  () => `<section class="hx v-palette" data-v="palette">
+    <h1>Developer tools for running AI agents safely</h1>
+    <p class="lead">${LEAD}</p>
+    <div class="pal">
+      <div class="pal__side"><input type="text" placeholder="Run a project…" aria-label="Filter projects"><ul role="listbox"></ul></div>
+      <div class="run"></div>
+    </div>
+    <div class="pal__hint"><span>↑ ↓ to choose</span><span>type to filter</span></div>
+    ${BTNS}
+  </section>`,
+  // 3 Deck — gesture. Three runs stacked; drag the top one sideways (it tracks the pointer 1:1) and
+  // throw it to the back; a short drag springs home. Arrow buttons do the same for keyboard users.
+  () => `<section class="hx v-deck" data-v="deck">
+    <div class="text"><h1>Developer tools for running AI agents safely</h1><p class="lead">${LEAD}</p>${BTNS}${FACTS}</div>
+    <div><div class="deck">${RUNS.map((r, i) => `<div class="term" data-i="${i}"><div class="label"><b>${r.name}</b><span>${r.meta}</span></div><div class="run">${runHTML(r)}</div></div>`).join('')}</div>
+    <div class="deck__ctl"><button type="button" data-dir="-1" aria-label="Previous run">←</button><button type="button" data-dir="1" aria-label="Next run">→</button><span>Drag a card to the next run</span></div></div>
+  </section>`,
+  // 4 Poster — layout and personality. Three verbs set huge, one per project; the one you point at
+  // lights up and its run shows in the corner. The headline is the work, said three ways.
+  () => `<section class="hx v-poster" data-v="poster">
+    <h1 class="words" aria-label="Isolate, test and grade AI agents">${RUNS.map((r, i) => `<a href="#" data-i="${i}" ${i === 0 ? 'aria-current="true"' : ''}><span class="w">${r.verb}.</span><small>${r.name}</small></a>`).join('')}</h1>
+    <div class="term poster__run"><div class="label" style="padding:12px 20px;border-bottom:1px solid rgb(255 255 255/.08);display:flex;justify-content:space-between;font:500 13px var(--font-text)"><b></b><span style="color:#8891a1"></span></div><div class="run"></div></div>
+    <div class="poster__foot"><div class="text"><p class="lead">${LEAD}</p>${BTNS}</div>${FACTS}</div>
+  </section>`,
+];
+
+function wire(i) {
+  cleanup();
+  const root = document.querySelector('#stage > section');
+  const timers = [];
+  cleanup = () => timers.forEach(clearTimeout);
+  if (i === 0) {
+    const run = root.querySelector('.run');
+    const show = k => { run.innerHTML = runHTML(RUNS[k]); root.querySelectorAll('[role=tab]').forEach((b, j) => b.setAttribute('aria-selected', j === k)); };
+    root.querySelectorAll('[role=tab]').forEach(b => b.addEventListener('click', () => { cleanup(); show(+b.dataset.i); }));
+    if (reduced()) return show(0);
+    // type commands at ~24ms a character; output lands whole 220ms after its command
+    let t = 900;
+    RUNS[0].lines.forEach(([c, text]) => {
+      const p = document.createElement('p'); p.className = c;
+      if (c.startsWith('cmd')) {
+        timers.push(setTimeout(() => { run.querySelector('.caret')?.remove(); run.append(p); }, t));
+        [...text].forEach((ch, n) => timers.push(setTimeout(() => { p.textContent = text.slice(0, n + 1); p.insertAdjacentHTML('beforeend', '<span class="caret"></span>'); }, t + n * 24)));
+        t += text.length * 24 + 220;
+      } else {
+        timers.push(setTimeout(() => { run.querySelector('.caret')?.remove(); p.textContent = text; run.append(p); }, t));
+        t += 140;
+      }
+    });
+  }
+  if (i === 1) {
+    const input = root.querySelector('input'), ul = root.querySelector('ul'), run = root.querySelector('.run');
+    let list = RUNS.slice(), sel = 0;
+    const render = () => {
+      ul.innerHTML = list.length ? list.map((r, k) => `<li role="option" aria-selected="${k === sel}" data-k="${k}">${r.name}<span>${r.what}</span><kbd>${r.verb.toLowerCase()}</kbd></li>`).join('') : '<p class="empty">No project matches</p>';
+      run.innerHTML = list.length ? runHTML(list[sel]) : '';
+    };
+    input.addEventListener('input', () => { const q = input.value.toLowerCase(); list = RUNS.filter(r => (r.name + r.what + r.verb).toLowerCase().includes(q)); sel = 0; render(); });
+    input.addEventListener('keydown', e => {
+      if (!list.length) return;
+      if (e.key === 'ArrowDown') { sel = (sel + 1) % list.length; render(); e.preventDefault(); }
+      if (e.key === 'ArrowUp') { sel = (sel - 1 + list.length) % list.length; render(); e.preventDefault(); }
+    });
+    ul.addEventListener('pointermove', e => { const li = e.target.closest('li'); if (li && +li.dataset.k !== sel) { sel = +li.dataset.k; render(); } });
+    render();
+  }
+  if (i === 2) {
+    const deck = root.querySelector('.deck');
+    let order = [0, 1, 2];
+    const cards = [...deck.querySelectorAll('.term')];
+    const layout = () => order.forEach((c, pos) => {
+      const el = cards[c];
+      el.style.zIndex = 3 - pos;
+      el.style.transform = `translateY(${pos * -18}px) scale(${1 - pos * 0.05})`;
+      el.style.opacity = pos === 0 ? 1 : 1 - pos * 0.25;
+    });
+    const cycle = dir => { order = dir > 0 ? [...order.slice(1), order[0]] : [order[2], ...order.slice(0, 2)]; layout(); };
+    root.querySelectorAll('.deck__ctl button').forEach(b => b.addEventListener('click', () => cycle(+b.dataset.dir)));
+    let start = null;
+    deck.addEventListener('pointerdown', e => {
+      const top = cards[order[0]];
+      if (!top.contains(e.target)) return;
+      start = { x: e.clientX, t: performance.now(), el: top };
+      top.setPointerCapture(e.pointerId); top.classList.add('is-drag');
+    });
+    deck.addEventListener('pointermove', e => {
+      if (!start) return;
+      const dx = e.clientX - start.x;
+      start.el.style.transform = `translateX(${dx}px) rotate(${dx / 40}deg)`;
+    });
+    const end = e => {
+      if (!start) return;
+      const dx = e.clientX - start.x, v = Math.abs(dx) / (performance.now() - start.t);
+      const el = start.el; el.classList.remove('is-drag'); start = null;
+      if (Math.abs(dx) > 120 || v > 0.6) {
+        // throw it out along the drag, then tuck it at the back
+        el.style.transform = `translateX(${Math.sign(dx) * 640}px) rotate(${Math.sign(dx) * 12}deg)`; el.style.opacity = 0;
+        timers.push(setTimeout(() => cycle(1), 200));
+      } else layout();
+    };
+    deck.addEventListener('pointerup', end); deck.addEventListener('pointercancel', end);
+    layout();
+  }
+  if (i === 3) {
+    const term = root.querySelector('.poster__run'), links = [...root.querySelectorAll('.words a')];
+    const pick = k => {
+      links.forEach((a, j) => j === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+      term.querySelector('.label b').textContent = RUNS[k].name; term.querySelector('.label span').textContent = RUNS[k].meta;
+      term.querySelector('.run').innerHTML = runHTML(RUNS[k]);
+    };
+    links.forEach((a, k) => { a.addEventListener('pointerenter', () => pick(k)); a.addEventListener('focus', () => pick(k)); a.addEventListener('click', e => e.preventDefault()); });
+    pick(0);
+  }
+}
+
+// ── picker wiring: PICKER.md, verbatim, with wire() after each mount ──
+const stage = document.getElementById('stage');
+const picker = document.querySelector('.proto-picker');
+const highlight = picker.querySelector('.proto-picker-highlight');
+const items = [...picker.querySelectorAll('.proto-picker-item:not(.proto-picker-replay)')];
+const replay = picker.querySelector('.proto-picker-replay');
+let current = 0;
+function moveHighlight() { const el = items[current]; highlight.style.width = el.offsetWidth + 'px'; highlight.style.transform = `translateX(${el.offsetLeft}px)`; }
+function mount(i) { cleanup(); stage.innerHTML = ''; requestAnimationFrame(() => { stage.innerHTML = variants[i](); wire(i); }); }
+function setActive(i) {
+  if (i < 0 || i >= variants.length) return;
+  current = i;
+  items.forEach((el, j) => { el.toggleAttribute('data-active', j === i); if (j === i) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); });
+  moveHighlight();
+  const url = new URL(location); url.searchParams.set('v', i + 1); history.replaceState(null, '', url);
+  mount(i);
+}
+items.forEach((el, i) => el.addEventListener('click', () => setActive(i)));
+replay?.addEventListener('click', () => mount(current));
+window.addEventListener('resize', moveHighlight);
+document.addEventListener('keydown', e => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const num = parseInt(e.key, 10);
+  if (num >= 1 && num <= variants.length) setActive(num - 1);
+  else if (e.key === 'ArrowRight') setActive((current + 1) % variants.length);
+  else if (e.key === 'ArrowLeft') setActive((current - 1 + variants.length) % variants.length);
+  else if (e.key === 'r' || e.key === 'R') mount(current);
+});
+const requested = parseInt(new URLSearchParams(location.search).get('v'), 10);
+setActive(requested >= 1 && requested <= variants.length ? requested - 1 : 0);
+requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
+</script>
+</body>
+</html>
