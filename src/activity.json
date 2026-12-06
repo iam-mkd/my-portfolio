@@ -1,0 +1,211 @@
+{
+  "generated": "2026-12-05",
+  "weeks": 13,
+  "repos": {
+    "WorldTree": {
+      "commits": 74,
+      "first": "2026-11-26",
+      "last": "2026-12-04",
+      "latestTag": "v0.1.0",
+      "weekly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        26,
+        48
+      ],
+      "recent": [
+        {
+          "date": "2026-12-04",
+          "subject": "Merge pull request #15 from iam-mkd/state-v0.1.0"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "STATE: v0.1.0 released"
+        },
+        {
+          "date": "2026-12-03",
+          "subject": "Merge pull request #14 from iam-mkd/day-14-readme-demo"
+        },
+        {
+          "date": "2026-12-03",
+          "subject": "demo.sh: resolve a relative WORLDTREE before cd"
+        },
+        {
+          "date": "2026-12-03",
+          "subject": "README: macOS quarantine step for archives; PATH for make build"
+        },
+        {
+          "date": "2026-12-03",
+          "subject": "README: project header, badges, features and demo GIF"
+        },
+        {
+          "date": "2026-12-03",
+          "subject": "STATE: demo verified on real Docker"
+        },
+        {
+          "date": "2026-12-03",
+          "subject": "STATE: trim to 40 lines"
+        },
+        {
+          "date": "2026-12-03",
+          "subject": "Day 14: two-agent demo script, README for v0.1.0"
+        },
+        {
+          "date": "2026-12-03",
+          "subject": "Merge pull request #13 from iam-mkd/day-13-release"
+        },
+        {
+          "date": "2026-12-03",
+          "subject": "STATE: release setup complete"
+        },
+        {
+          "date": "2026-12-03",
+          "subject": "STATE: tap repo exists"
+        }
+      ]
+    },
+    "RunWeave": {
+      "commits": 51,
+      "first": "2026-11-05",
+      "last": "2026-11-25",
+      "latestTag": "v0.1.1",
+      "weekly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        8,
+        39,
+        2,
+        0
+      ],
+      "recent": [
+        {
+          "date": "2026-11-25",
+          "subject": "Milestone 29: max_tool_calls (#34)"
+        },
+        {
+          "date": "2026-11-23",
+          "subject": "Milestone 28: lost responses after a write, and exactly-once assertions (#33)"
+        },
+        {
+          "date": "2026-11-21",
+          "subject": "Release 0.1.1: bump every version so the v0.1.1 tag can build (#32)"
+        },
+        {
+          "date": "2026-11-21",
+          "subject": "Release: fix the npm publish path (runweave-agent) (#31)"
+        },
+        {
+          "date": "2026-11-20",
+          "subject": "Milestone 27: first public release (v0.1.0) (#30)"
+        },
+        {
+          "date": "2026-11-20",
+          "subject": "README: say why RunWeave exists and who it is for, with a 12-second demo (#29)"
+        },
+        {
+          "date": "2026-11-20",
+          "subject": "Milestone 26 (PR C): recorded dry run, its fixes, sign-off; completes the roadmap (#28)"
+        },
+        {
+          "date": "2026-11-20",
+          "subject": "Milestone 26 (PR B): framework examples, offline in CI (#27)"
+        },
+        {
+          "date": "2026-11-20",
+          "subject": "Milestone 26 (PR A): developer docs and a quickstart CI runs as written (#26)"
+        },
+        {
+          "date": "2026-11-20",
+          "subject": "Milestone 25 (PR D): desktop releases, clean-machine check, notices; completes milestone 25 (#25)"
+        },
+        {
+          "date": "2026-11-20",
+          "subject": "Milestone 25 (PR C): Tauri desktop window around the workspace (#24)"
+        },
+        {
+          "date": "2026-11-20",
+          "subject": "Milestone 25 (PR B): desktop service with portable PostgreSQL, agent bridge and frozen build (#23)"
+        }
+      ]
+    },
+    "ScoutFlow": {
+      "commits": 10,
+      "first": "2026-09-21",
+      "last": "2026-10-14",
+      "latestTag": null,
+      "weekly": [
+        0,
+        0,
+        4,
+        1,
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "recent": [
+        {
+          "date": "2026-10-14",
+          "subject": "Changed the LLM model to use local Qwen-3.5:4b via Ollama, added the grounding quality score to the readme"
+        },
+        {
+          "date": "2026-10-14",
+          "subject": "Added bounded and fallback along with retries when LLM model gives 429 error. Added test evaluation with Mock and actual LLM testing for evaluation benchmarks. So far intent, tool and ranking tests are resolved. Ground tests needs resolving."
+        },
+        {
+          "date": "2026-10-13",
+          "subject": "Refactored the the main files into folders for better readibility and maintainibility"
+        },
+        {
+          "date": "2026-10-08",
+          "subject": "Changed the embedding model to EmbeddingGemma2 via HF's sentence-transformers"
+        },
+        {
+          "date": "2026-10-07",
+          "subject": "Created a interactive UI to go with the service for demo purposes"
+        },
+        {
+          "date": "2026-10-04",
+          "subject": "Made the agent self aware, means we are asking the query but its determining what to do and what tools to use. Next is to cleanup more data quality issue, remove dupes and remove LLM flow and add python deterministic flows"
+        },
+        {
+          "date": "2026-09-22",
+          "subject": "Fix made to top k elements chunking because of incorrect context generation and made changes for better webpage cleanup before chunking and storing"
+        },
+        {
+          "date": "2026-09-22",
+          "subject": "(Refactor) The architecture has been evolved to cleanly separate the Ingestion Pipeline from the Question Answering Pipeline"
+        },
+        {
+          "date": "2026-09-21",
+          "subject": "added the license"
+        },
+        {
+          "date": "2026-09-21",
+          "subject": "First commit for the AI powered webscraper tool, currently the tool is deterministic"
+        }
+      ]
+    }
+  }
+}
