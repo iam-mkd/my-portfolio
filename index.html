@@ -216,12 +216,22 @@
   @media (max-width: 639px) { #activity .panel { --p-h: 293px; } }
   /* the statement section is the one full-lime band: ink on lime */
   #principle { background: var(--p-accent); color: var(--p-accent-ink); --bg: var(--p-accent); --ink: var(--p-accent-ink); --muted: color-mix(in oklab, var(--p-accent-ink) 72%, var(--p-accent)); --line: color-mix(in oklab, var(--p-accent-ink) 22%, transparent); }
+  /* on a laptop the band is a slim strip, not a full screen: the statement on the left, the three failures on the right */
   @media (min-width: 1024px) {
-    #principle > .wrap { height: 100%; display: flex; flex-direction: column; }
-    #principle .section-head { flex: 1; display: flex; flex-direction: column; }
-    #principle .section-head > .rows { margin-top: auto; }
+    main > section#principle { height: auto; min-height: 0; padding: var(--s-9) 0; }
+    #principle > .wrap { height: auto; }
+    #principle .section-head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: var(--gutter); row-gap: var(--s-4); align-items: end; margin: 0; }
+    #principle .mo-lt__type { grid-column: 1; grid-row: 1; font-size: clamp(56px, 5vw, 80px); max-width: 12ch; }
+    #principle .section-head > .t-lead { grid-column: 1; grid-row: 2; margin: 0; }
+    #principle .section-head > .rows { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin: 0; }
   }
   #about .rows a { color: var(--accent); }
+  /* a 1080p laptop or monitor (1600 wide, 1000 tall and up): the facts and the RunWeave screen take the extra height (the checker's sparse finding at 1920x1080) */
+  @media (min-width: 1600px) and (min-height: 1000px) {
+    #about .rows > li { padding-block: var(--s-6); }
+    #about .rows > li:first-child { padding-top: 0; }
+    #runweave .frame--split { --ratio: 100%; }
+  }
   /* Geist sets wider than the old face: the Commits heading keeps its two lines */
   #activity .section-head { max-width: 980px; }
   /* the lit grounds behind the commit cards: dark on this black page, lime as their accent */
