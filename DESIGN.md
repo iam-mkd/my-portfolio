@@ -15,6 +15,19 @@ Rules the owner of this portfolio has set or confirmed. Follow them when buildin
   Why: the work itself is the strongest signal; a career story reads as a claim rather than proof.
   <!-- 2026-12-05: picked "Proof first" over the "Then and now" (Citi beside each tool) and engineer's-notebook hero directions: "1 looks better, lets go with it". Reason confirmed. -->
 
+- **On a laptop or desktop (1024px and up) the lime "Test agents like any other code" band is a slim strip, about 400px tall: the statement on the left, the three failures on the right. It is the one section exempt from the taste skill's one-section-per-screen rule.**
+  Why: at full screen height the band looked too big on a 1080p laptop, "like a sore thumb in middle of like clean UI".
+  Check: the layout checker's `screen-short` and `screen-height` findings for `#principle` are expected at 1024px and up; any other finding still gets fixed.
+  <!-- 2026-12-06: "That bar looks way too big actually in my laptop, which is like 1080p... just trim it down a bit". -->
+
+## Colour
+
+- **The page is black (`#0a0a0a`, surfaces `#141414`) with one accent, acid lime `#c6ff3d`, and ink `#0a0a0a` on lime. Lime marks actions and proof: buttons, the `$` prompts and passing lines in the terminal, the hero's numbers, links, the hero's halftone sphere and the statement band. The statement band is the only full lime area; other grounds (the ScoutFlow frame, the commit cards) stay dark with no lime wash. No second accent (terminal output is grey, with passes in lime and warnings in amber), no blue left over from the old palette, and no sparkle icons.**
+  Why: the owner wanted a dark site with a neon accent and picked acid lime over electric blue, cyan, green, pink, orange, yellow and red; it has the highest contrast on black (16.8:1) and reads as terminal output.
+  Check: no hex colour in `index.html` outside the `:root` block, the terminal and the lime grounds; the lit card grounds (`--ground-*`) stay dark.
+  <!-- 2026-12-06: compared eight accents on black; "Acid lime is the best color out of all the designs you have made so far". -->
+  <!-- 2026-12-06: approved the unslop polish pass ("Apply all fixes"): ScoutFlow frame dark, lime washes and the mint terminal green removed. -->
+
 ## Motion
 
 - **Tabs switched from the keyboard (arrow keys, Home, End) change instantly: no indicator slide, no panel fade. Only a pointer click animates.**

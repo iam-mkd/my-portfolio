@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="pill" data-motion>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sage" data-buttons="pill" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,13 +11,13 @@
 <meta property="og:image" content="/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0d14">
+<meta name="theme-color" content="#0a0a0a">
 <!-- <link rel="canonical" href="https://portfolio.mrinmoydas.dev/"> -->
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Figtree:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/system.css">
 <link rel="stylesheet" href="/assets/ui/cards.css">
 <link rel="stylesheet" href="/assets/motion/motion.css">
@@ -26,17 +26,16 @@
 <link rel="stylesheet" href="/assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
-  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
-  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
-  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-text: "Figtree", system-ui, sans-serif;
-  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
-  --display-stretch: 96%;
+  --p-bg: #0a0a0a; --p-surface: #141414; --p-ink: #f2f2f2; --p-muted: #8f8f8f;
+  --p-accent: #c6ff3d; --p-accent-ink: #0a0a0a; --p-action: #c6ff3d; --p-action-ink: #0a0a0a;
+  --p-inv-bg: #f2f2f2; --p-inv-surface: #e0e0e0; --p-inv-ink: #0a0a0a; --p-inv-muted: #5c5c5c;
+  --p-inv-accent: #0a0a0a; --p-inv-accent-ink: #f2f2f2; --p-inv-action: #c6ff3d; --p-inv-action-ink: #0a0a0a;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
 }
 </style>
 <link rel="stylesheet" href="/assets/ui/base.css">
@@ -44,7 +43,6 @@
 <link rel="stylesheet" href="/assets/ui/terminal-run/fragment.css">
 <link rel="stylesheet" href="/assets/ui/stat/fragment.css">
 <link rel="stylesheet" href="/assets/ui/chat/fragment.css">
-<link rel="stylesheet" href="/assets/diagrams/diagram.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="/assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -54,9 +52,9 @@
 <link rel="modulepreload" href="/assets/moments/line-carries-colour/moment.js">
 <!-- page CSS: only what sits inside a visual, and one --p-h per card group -->
 <style>
-  /* hero media: the dealt painterly ground with a terminal on it; three tabs, one per project, each a real run */
-  .hero--split .hero__media { position: relative; display: grid; place-items: center; padding: var(--s-6); overflow: hidden; border-radius: var(--r-card, 8px); background: radial-gradient(120% 70% at 50% 120%, #1d3350 0 45%, transparent 46%), linear-gradient(#0f1a2b, #142a44 70%, #1b3a5c); }
-  .term { position: relative; z-index: 1; width: 100%; background: #10141d; color: #e9edf3; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .8); }
+  /* hero media: a lime halftone sphere on black with a terminal on it; three tabs, one per project, each a real run */
+  .hero--split .hero__media { position: relative; display: grid; place-items: center; padding: var(--s-6); overflow: hidden; border-radius: var(--r-card, 8px); background: #0a0a0a; box-shadow: 0 0 0 1px #1f1f1f inset; }
+  .term { position: relative; z-index: 1; width: 100%; background: #141414; color: #f2f2f2; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .8); }
   /* hero tabs (page script below): an ink copy of the row, clipped to the chosen tab, so each label is
      its final colour at every frame of the slide; clip-path transitions retarget mid-slide */
   .term__tabs { position: relative; display: flex; gap: 4px; padding: 8px; border-bottom: 1px solid rgb(255 255 255 / .07); }
@@ -72,16 +70,17 @@
   .term__ink.is-sliding { transition: clip-path 240ms cubic-bezier(0.77, 0, 0.175, 1); }
   .session { display: grid; align-content: start; gap: 4px; height: 330px; box-sizing: border-box; padding: 18px 20px 0; font: 400 13px/1.6 var(--font-mono); min-width: 0; position: relative; }
   .session[hidden] { display: none; }
-  .session p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #b7c0ce; }
-  .session .cmd { color: #e9edf3; } .session .cmd::before { content: "$ "; color: #5ab9fc; }
-  .session .ok { color: #7fd4a0; } .session .warn { color: #f0c36b; } .session .note { color: #8891a1; }
+  .session p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #a6a6a6; }
+  .session .cmd { color: var(--ink); } .session .cmd::before { content: "$ "; color: var(--accent); }
+  .session .ok { color: var(--accent); } .session .warn { color: #f0c36b; } .session .note { color: var(--muted); }
   .session .gap { margin-top: 8px; }
-  .session .foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid rgb(255 255 255 / .07); font: 400 13px/1.4 var(--font-text); color: #8891a1; white-space: normal; }
-  .session .foot a { color: #e9edf3; }
+  .session .foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid rgb(255 255 255 / .07); font: 400 13px/1.4 var(--font-text); color: var(--muted); white-space: normal; }
+  .session .foot a { color: var(--ink); }
   .hero__facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); margin: var(--s-6) 0 0; padding: 0; list-style: none; }
   .hero__facts li { font: 500 13px/1.4 var(--font-mono); color: var(--muted); }
-  .hero__facts b { color: var(--ink); font-weight: 500; }
+  .hero__facts b { color: var(--accent); font-weight: 500; }
   .hero__text .hero__lead { color: var(--ink); }
+  @media (min-width: 1024px) { .hero--split .hero__text { align-self: center; } }
   @media (max-width: 1023px) { .hero--split .hero__media { flex: none; height: auto; place-items: start stretch; } }
   /* on a tablet the run takes the height the hero leaves, so the hero ends on its screen's foot */
   @media (min-width: 640px) and (max-width: 1023px) and (min-height: 1100px) { .session { height: 454px; } }
@@ -110,6 +109,8 @@
 
   /* three commit cards across from 1024, text beside the panel on a tablet, stacked on a phone */
   #activity .panel { --p-h: 400px; }
+  /* a short laptop (1366x768, 1280x800, 1536x864): the panels give up height so the cards end on the screen's foot */
+  @media (min-width: 1280px) { #activity .panel { --p-h: min(400px, calc(100svh - 500px)); } }
   .stat-cards > .card { grid-column: 1 / -1; }
   @media (min-width: 1024px) { .stat-cards > .card { grid-column: auto / span 4; } }
   @media (min-width: 640px) and (max-width: 1023px) {
@@ -119,17 +120,49 @@
     .stat-cards > .card > .panel { grid-column: 2; grid-row: 1 / span 4; }
   }
   #scoutflow .frame .stage > .at-rise { --ay: 56px; }
-  #work li { text-wrap: pretty; }
-  #work .dg-node.is-hit::after { animation: none; }
-  /* on a phone the achievements follow the diagram, so the section reads heading, intro, picture, results */
+  /* about: who, in prose on the left; the plain facts as spec rows on the right */
+  #about .about__bio { display: grid; gap: var(--s-4); max-width: 60ch; }
+  #about .about__bio p { text-wrap: pretty; }
+  #about .rows a { color: var(--ink); }
+  #about .rows__value { white-space: normal; max-width: 26ch; }
+  /* on a desktop the facts take the room the screen gives (the checker's sparse finding at 1440) */
+  @media (min-width: 1024px) { #about .rows > li { padding-block: var(--s-5); } #about .rows > li:first-child { padding-top: 0; } #about .rows { font-size: 17px; } }
+  @media (max-width: 1023px) { #about .rows { margin-top: var(--s-7); } }
+  /* experience: one entry per row, the dates in a narrow mono column, hairlines between */
+  .xp { display: grid; margin: 0; padding: 0; list-style: none; }
+  .xp > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-block: var(--s-5); border-bottom: 1px solid var(--line); }
+  .xp > li:first-child { padding-top: 0; }
+  .xp > li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .xp__when { grid-column: 1 / span 2; font: 500 13px/1.6 var(--font-mono); color: var(--muted); }
+  .xp__what { grid-column: 3 / -1; display: grid; gap: var(--s-2); }
+  .xp__org { color: var(--muted); }
+  .xp__what ul { display: grid; gap: var(--s-2); margin: var(--s-1) 0 0; padding-left: 1.1em; list-style: disc; }
+  .xp__what li { padding-left: var(--s-1); }
+  .xp__what li { text-wrap: pretty; }
+  .xp__what li::marker { color: var(--muted); }
   @media (max-width: 639px) {
-    #work .grid.fill { gap: var(--s-5); }
-    #work .span-5.stack-6 { display: contents; }
-    #work .span-5.stack-6 > * { margin-top: 0; }
-    #work .grid > .frame { order: 1; }
-    #work .span-5 > ul { order: 2; }
+    .xp > li { row-gap: var(--s-2); padding-block: var(--s-4); }
+    .xp__when, .xp__what { grid-column: 1 / -1; }
   }
-  @media (max-width: 639px) and (max-height: 799px) { #work { --hm: 2; } }
+  /* a short laptop screen (1366x768, 1280x800): the entries and lists close up so each section stays one screen */
+  @media (min-width: 1280px) and (max-height: 879px) {
+    #experience .section-head { margin-bottom: var(--s-6); }
+    .xp > li { padding-block: var(--s-4); }
+    .xp__what { gap: var(--s-1); }
+    #skills .skills { row-gap: var(--s-5); }
+    #skills .skills ul { font-size: var(--t-body); gap: 2px; }
+  }
+  /* skills: six groups, each a label over a plain list; three across, two on a tablet, one on a phone */
+  .skills { row-gap: var(--s-7); }
+  .skills > div { grid-column: auto / span 4; display: grid; align-content: start; gap: var(--s-3); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+  .skills .t-label { color: var(--muted); }
+  .skills ul { display: grid; gap: var(--s-1); margin: 0; padding: 0; list-style: none; font-size: var(--t-lead); line-height: 1.45; }
+  @media (max-width: 1023px) { .skills > div { grid-column: auto / span 6; } }
+  @media (max-width: 639px) {
+    .skills { row-gap: var(--s-5); } .skills > div { grid-column: 1 / -1; }
+    .skills ul { display: flex; flex-wrap: wrap; gap: 0; font-size: var(--t-body); }
+    .skills li:not(:last-child)::after { content: "·"; margin-inline: var(--s-2); color: var(--muted); }
+  }
   @media (min-width: 1024px) and (max-width: 1279px) { .app .ui-win__row:nth-child(n+5) { display: none; } #hero-h { font-size: 52px; } #activity .panel { --p-h: 284px; } }
   @media (min-width: 640px) and (max-width: 1023px) {
     #scoutflow .rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-8); }
@@ -162,15 +195,17 @@
     #contact .footer__legal { gap: var(--s-2); padding-top: var(--s-4); }
   }
   #scoutflow .grid > .frame { align-self: stretch; }
-  /* a lit sky ground under the dark chat card (the hero's landscape colours), so the card stands off it */
-  #scoutflow .grid > .frame { background: linear-gradient(170deg, #7d9bbd, #b4c8dc); }
+  /* a black well under the chat card, one surface step below the section, with a hairline; the statement band is the one lime area */
+  #scoutflow .grid > .frame { background: var(--p-bg); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent); }
+  /* the agent's mark: a plain ink disc with the product's initial, not the stock spark */
+  #scoutflow .ui-agent::after { content: "S"; inset: 0; display: grid; place-items: center; background: none; -webkit-mask: none; mask: none; color: var(--u-bg); font: 600 11px/1 var(--font-text); }
   @media (min-width: 1024px) { #scoutflow .grid > .frame { height: 100%; min-height: 0; } }
+  /* on a phone the results and the chat card size to their content, so the section grows rather than clip the card */
+  @media (max-width: 639px) { #scoutflow > .wrap > .grid.fill { flex: none; } }
   @media (max-width: 639px) { #scoutflow .grid > .frame { --ratio: 56%; } #scoutflow .rows > li { padding-block: var(--s-3); } #scoutflow .rows > li:first-child { padding-top: 0; } #scoutflow .frame .stage > .at-rise { --ay: 2px; } }
   .app .ui-avatar { color: color-mix(in oklab, var(--u-ink) 88%, transparent); }
   .app :is(.ui-win__st, .ui-win__age) { color: var(--u-text-2); }
   .ui-chat__ph { color: color-mix(in oklab, var(--u-ink) 62%, var(--u-bg)); }
-  /* the hub diagram holds still: no colour fades in when it comes on screen */
-  #work .dg-node, #work .dg-node::before, #work .dg-node::after, #work .dg-node > * { transition: none; }
   .app .ui-win__sub { white-space: normal; overflow: visible; text-overflow: clip; min-width: 0; overflow-wrap: anywhere; }
   .app .ui-win .ui-win__row { height: auto; min-height: 44px; padding-block: 8px; grid-template-rows: auto; row-gap: 2px; }
   @media (max-width: 1279px) { .app .ui-win .ui-win__row { grid-template-rows: auto auto; } .app .ui-win .ui-win__who { line-height: 18px; } }
@@ -179,12 +214,37 @@
   @media (min-width: 1024px) { #scoutflow { padding-bottom: 117px; } }
   .nav__link[aria-current="location"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
   @media (max-width: 639px) { #activity .panel { --p-h: 293px; } }
+  /* the statement section is the one full-lime band: ink on lime */
+  #principle { background: var(--p-accent); color: var(--p-accent-ink); --bg: var(--p-accent); --ink: var(--p-accent-ink); --muted: color-mix(in oklab, var(--p-accent-ink) 72%, var(--p-accent)); --line: color-mix(in oklab, var(--p-accent-ink) 22%, transparent); }
+  /* on a laptop the band is a slim strip, not a full screen: the statement on the left, the three failures on the right */
+  @media (min-width: 1024px) {
+    main > section#principle { height: auto; min-height: 0; padding: var(--s-9) 0; }
+    #principle > .wrap { height: auto; }
+    #principle .section-head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: var(--gutter); row-gap: var(--s-4); align-items: end; margin: 0; }
+    #principle .mo-lt__type { grid-column: 1; grid-row: 1; font-size: clamp(56px, 5vw, 80px); max-width: 12ch; }
+    #principle .section-head > .t-lead { grid-column: 1; grid-row: 2; margin: 0; }
+    #principle .section-head > .rows { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin: 0; }
+  }
+  #about .rows a { color: var(--accent); }
+  /* a 1080p laptop or monitor (1600 wide, 1000 tall and up): the facts and the RunWeave screen take the extra height (the checker's sparse finding at 1920x1080) */
+  @media (min-width: 1600px) and (min-height: 1000px) {
+    #about .rows > li { padding-block: var(--s-6); }
+    #about .rows > li:first-child { padding-top: 0; }
+    #runweave .frame--split { --ratio: 100%; }
+  }
+  /* Geist sets wider than the old face: the Commits heading keeps its two lines */
+  #activity .section-head { max-width: 980px; }
+  /* the lit grounds behind the commit cards: dark on this black page, lime as their accent */
+  #activity .panel { background-image: none; background-color: #141414; }
+  /* the stat card runs off the panel's foot (the fragment's fill mode), so the bars take the panel's height */
+  #activity .stage > .at-rise { bottom: 0; }
+  html[data-ground] { --ground-bg: #1a1a1a; --ground-surface: #222222; --ground-ink: #f2f2f2; --ground-muted: #8f8f8f; --ground-accent: #c6ff3d; }
 </style>
 </head>
 <body>
 <!-- type: software (a senior engineer's own open-source developer tools for AI agents)
      deal: hero split (chosen over the dealt centred hero from a prototype round), nav nav-mega, close close-type, footer footer-dark, rhythm surface-pairs, buttons pill, mark dots,
-           palette blue-black-cornflower, type bricolage, radius sharp, effect painterly-landscape (hero window), grounds none
+           palette black with acid lime #c6ff3d (owner's pick from accent drafts), type geist, radius sharp, effect halftone-screen in lime (hero window), grounds none
      moments: liquid-type (#principle, statement), line-carries-colour (#scoutflow, ground-surface)
      projects: only original, non-fork repositories with commits in the last 90 days (scripts/activity.mjs) -->
 
@@ -214,8 +274,9 @@
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#activity">Commits</a></div>
-      <div class="nav__item"><a class="nav__link" href="#work">Citi work</a></div>
+      <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="#experience">Experience</a></div>
+      <div class="nav__item"><a class="nav__link" href="#skills">Skills</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="mailto:mrinmoy03das@gmail.com">Email Mrinmoy</a>
@@ -235,7 +296,7 @@
         <div class="btn-row"><a class="btn btn--primary" href="mailto:mrinmoy03das@gmail.com">Email Mrinmoy</a><a class="btn btn--secondary" href="https://github.com/iam-mkd">See the code on GitHub</a></div>
         <ul class="hero__facts" aria-label="Project facts"><li><b>3</b> active repositories</li><li><b>%%activity:all:commits%%</b> commits</li><li>WorldTree <b>v0.1.0</b></li></ul>
       </div>
-      <div class="hero__media span-6 start-7" data-fx="painterly-landscape" data-fx-seed="7">
+      <div class="hero__media span-6 start-7" data-fx="halftone-screen" data-fx-seed="7" data-fx-palette='{"bg":"#0a0a0a","surface":"#141414","ink":"#c6ff3d","accent":"#c6ff3d"}'>
         <div class="ly-piece term">
           <div class="term__tabs" role="tablist" aria-label="Projects">
             <button class="tab" role="tab" type="button" id="t-wt" aria-selected="true" aria-controls="run-wt">WorldTree</button>
@@ -276,6 +337,30 @@
         </div>
       </div>
     </div></div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6 stack-6">
+          <h2 id="about-h">Hi, I’m Mrinmoy</h2>
+          <div class="about__bio t-lead">
+            <p>I’m a backend engineer in Chennai. Since 2019 I’ve worked at Tata Consultancy Services on Citi’s card business, building the services that handle fraud, disputes and payments, and the releases that ship them without drama.</p>
+            <p>AI coding assistants are part of my working day, and most of what goes wrong with them happens around the model, not inside it. That is what I build in the open now: tools that give each agent its own runtime and test it before it ships.</p>
+          </div>
+          <div class="btn-row"><a class="btn btn--secondary" href="/Mrinmoy-Kumar-Das-Resume.pdf">Download my résumé</a></div>
+        </div>
+        <ul class="rows rows--spec span-5 start-8" aria-label="About Mrinmoy">
+          <li><span class="rows__name">Based in</span><span class="rows__value">Chennai, India</span></li>
+          <li><span class="rows__name">Day job</span><span class="rows__value">Senior Engineer at TCS, for Citi</span></li>
+          <li><span class="rows__name">Experience</span><span class="rows__value">7+ years, team tech lead</span></li>
+          <li><span class="rows__name">Building</span><span class="rows__value"><a href="#worldtree">WorldTree</a>, <a href="#runweave">RunWeave</a>, <a href="#scoutflow">ScoutFlow</a></span></li>
+          <li><span class="rows__name">Studied</span><span class="rows__value">B.Tech CSE, SRM University</span></li>
+          <li><span class="rows__name">Open to</span><span class="rows__value">Senior backend and AI roles, remote</span></li>
+          <li><span class="rows__name">Elsewhere</span><span class="rows__value"><a href="https://github.com/iam-mkd">GitHub</a>, <a href="https://www.linkedin.com/in/mrinmoy-kumar-das-749a32121">LinkedIn</a></span></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="worldtree" aria-labelledby="worldtree-h">
@@ -427,7 +512,7 @@
           <p>Go CLI, installed with Homebrew. Last commit %%activity:WorldTree:lastLong%%.</p>
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:32px" data-ui-loop>
-              <div class="ui ui-panel ui-stat" data-ui="stat" data-from="0" data-to="%%activity:WorldTree:total%%" data-values="%%activity:WorldTree:values%%" data-prev="%%activity:WorldTree:zeros%%">
+              <div class="ui ui-panel ui-stat is-fill" data-ui="stat" data-from="0" data-to="%%activity:WorldTree:total%%" data-values="%%activity:WorldTree:values%%" data-prev="%%activity:WorldTree:zeros%%">
                 <div class="ui-stat__head">
                   <div class="ui-stat__top"><span class="ui-stat__label">WorldTree commits</span></div>
                   <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>%%activity:WorldTree:total%%</span><span class="ui-stat__sub">by week</span></div>
@@ -444,7 +529,7 @@
           <p>Python harness, v0.1.1. Last commit %%activity:RunWeave:lastLong%%.</p>
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:32px">
-              <div class="ui ui-panel ui-stat" data-ui="stat" data-from="0" data-to="%%activity:RunWeave:total%%" data-values="%%activity:RunWeave:values%%" data-prev="%%activity:RunWeave:zeros%%">
+              <div class="ui ui-panel ui-stat is-fill" data-ui="stat" data-from="0" data-to="%%activity:RunWeave:total%%" data-values="%%activity:RunWeave:values%%" data-prev="%%activity:RunWeave:zeros%%">
                 <div class="ui-stat__head">
                   <div class="ui-stat__top"><span class="ui-stat__label">RunWeave commits</span></div>
                   <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>%%activity:RunWeave:total%%</span><span class="ui-stat__sub">by week</span></div>
@@ -461,7 +546,7 @@
           <p>Python agent, 30 graded cases. Last commit %%activity:ScoutFlow:lastLong%%.</p>
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:32px">
-              <div class="ui ui-panel ui-stat" data-ui="stat" data-from="0" data-to="%%activity:ScoutFlow:total%%" data-values="%%activity:ScoutFlow:values%%" data-prev="%%activity:ScoutFlow:zeros%%">
+              <div class="ui ui-panel ui-stat is-fill" data-ui="stat" data-from="0" data-to="%%activity:ScoutFlow:total%%" data-values="%%activity:ScoutFlow:values%%" data-prev="%%activity:ScoutFlow:zeros%%">
                 <div class="ui-stat__head">
                   <div class="ui-stat__top"><span class="ui-stat__label">ScoutFlow commits</span></div>
                   <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>%%activity:ScoutFlow:total%%</span><span class="ui-stat__sub">by week</span></div>
@@ -477,22 +562,58 @@
     </div>
   </section>
 
-  <section class="section" id="work" aria-labelledby="work-h">
+  <section class="section" id="experience" aria-labelledby="experience-h">
     <div class="wrap">
-      <div class="grid grid--top fill">
-        <div class="span-5 stack-6">
-          <h2 id="work-h">7 years on Citi’s fraud and payments systems</h2>
-          <p class="t-lead">At Tata Consultancy Services I build Spring Boot services on AWS, Kafka integrations and React frontends for Citi, and mentor 13 engineers as tech lead.</p>
-          <a class="link" href="/Mrinmoy-Kumar-Das-Resume.pdf">Download the résumé</a>
-          <ul class="stack-3">
-            <li>21 microservices built and maintained</li>
-            <li>48.7% less memory in a production rules service</li>
-            <li>Dispute calls cut from 28 to 24 minutes with RAG</li>
-          </ul>
-        </div>
-        <div class="frame frame--fill span-6 start-7">
-          <div class="dg" data-diagram='{"layout": "hub", "alt": "The Citi fraud and disputes work runs on Java, Spring Boot, Kafka, AWS, Kubernetes and React.", "center": {"label": "Citi fraud and disputes", "icon": "ui:landmark"}, "spokes": [{"label": "Java", "icon": "logos:java"}, {"label": "Spring Boot", "icon": "logos:spring-icon"}, {"label": "Kafka", "icon": "logos:kafka-icon"}, {"label": "AWS", "icon": "logos:aws"}, {"label": "Kubernetes", "icon": "logos:kubernetes"}, {"label": "React", "icon": "logos:react"}]}'></div>
-        </div>
+      <div class="section-head">
+        <h2 id="experience-h">Experience</h2>
+        <p>Seven years on Citi’s card systems, and the tools I build alongside.</p>
+      </div>
+      <ol class="xp" reversed>
+        <li>
+          <p class="xp__when">2026 – now</p>
+          <div class="xp__what">
+            <h3 class="t-card">Open-source developer tools for AI agents</h3>
+            <p class="xp__org">Independent, on GitHub</p>
+            <p>WorldTree gives each coding agent its own runtime; RunWeave tests agents with evals, load and seeded faults; ScoutFlow grades a shopping agent against real prices.</p>
+          </div>
+        </li>
+        <li>
+          <p class="xp__when">Jun 2019 – now</p>
+          <div class="xp__what">
+            <h3 class="t-card">Senior Engineer (IT Analyst), Tata Consultancy Services</h3>
+            <p class="xp__org">Client: Citigroup, US Credit Retail Services · Chennai</p>
+            <ul>
+              <li>Built Spring Boot services across 21 microservices that moved every fraud and dispute case off manual back-office work.</li>
+              <li>Moved six Drools rule services from JBoss to Spring Boot: 85% faster startup, 50% lower latency, 42% more throughput.</li>
+              <li>Built a RAG reporting service end to end, frontend included, cutting dispute calls from 28 to 24 minutes.</li>
+              <li>Coordinate 30+ production releases a year on Kubernetes and OpenShift; mentored 13 engineers as team tech lead.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="xp__when">2019</p>
+          <div class="xp__what">
+            <h3 class="t-card">B.Tech, Computer Science and Engineering</h3>
+            <p class="xp__org">SRM University, Chennai</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="skills-h">What I work with</h2>
+        <p>Java and Spring at work, Go and Python in my own projects.</p>
+      </div>
+      <div class="grid skills">
+        <div><h3 class="t-label">Languages</h3><ul><li>Java 11/17/21</li><li>Go</li><li>Python</li><li>SQL</li><li>JavaScript</li></ul></div>
+        <div><h3 class="t-label">Backend and APIs</h3><ul><li>Spring Boot</li><li>Spring Cloud</li><li>FastAPI and asyncio</li><li>REST and SOAP</li><li>Apache Camel</li><li>Kafka</li></ul></div>
+        <div><h3 class="t-label">Data</h3><ul><li>PostgreSQL</li><li>Oracle</li><li>MongoDB</li><li>Redis</li><li>Qdrant</li><li>ChromaDB</li></ul></div>
+        <div><h3 class="t-label">AI and agents</h3><ul><li>RAG</li><li>LangGraph and LangChain</li><li>Ollama</li><li>LLM evaluation</li><li>Claude Code</li><li>GitHub Copilot</li></ul></div>
+        <div><h3 class="t-label">Cloud and delivery</h3><ul><li>AWS</li><li>Kubernetes and OpenShift</li><li>Docker Compose</li><li>Jenkins and Tekton</li><li>Harness</li><li>GitHub Actions</li></ul></div>
+        <div><h3 class="t-label">Reliability and security</h3><ul><li>OpenTelemetry</li><li>Grafana and Splunk</li><li>JVM tuning</li><li>Circuit breakers</li><li>OAuth2</li><li>JWT and mTLS</li></ul></div>
       </div>
     </div>
   </section>
@@ -515,9 +636,9 @@
           <p class="footer__lede">Tools for running and testing AI agents.</p>
         </div>
         <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="#worldtree">WorldTree</a></li><li><a href="#runweave">RunWeave</a></li><li><a href="#scoutflow">ScoutFlow</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Activity</h3><ul><li><a href="#activity">Commits</a></li><li><a href="#principle">Approach</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#work">Experience</a></li><li><a href="/Mrinmoy-Kumar-Das-Resume.pdf">Résumé</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Elsewhere</h3><ul><li><a href="https://github.com/iam-mkd">GitHub</a></li><li><a href="https://www.linkedin.com/in/mrinmoy-kumar-das-749a32121">LinkedIn</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#about">Who I am</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#activity">Commits</a></li><li><a href="/Mrinmoy-Kumar-Das-Resume.pdf">Résumé</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Elsewhere</h3><ul><li><a href="https://github.com/iam-mkd">GitHub</a></li><li><a href="https://www.linkedin.com/in/mrinmoy-kumar-das-749a32121">LinkedIn</a></li><li><a href="mailto:mrinmoy03das@gmail.com">Email</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Mrinmoy Kumar Das</span>
@@ -535,11 +656,10 @@
 <script type="module" src="/assets/system.js"></script>
 <script type="module" src="/assets/motion/motion.js"></script>
 <script type="module" src="/assets/layout/layout.js"></script>
-<script type="module" src="/assets/diagrams/mount.js"></script>
 <script type="module">
   // the nav word of the section on screen carries a 2px bar (aria-current="location")
   const links = [...document.querySelectorAll('.nav__links > .nav__item > .nav__link')];
-  const owner = { worldtree: '#worldtree', runweave: '#worldtree', principle: '#worldtree', scoutflow: '#worldtree', activity: '#activity', work: '#work' };
+  const owner = { worldtree: '#worldtree', runweave: '#worldtree', principle: '#worldtree', scoutflow: '#worldtree', about: '#about', activity: '#worldtree', experience: '#experience', skills: '#skills' };
   const seen = new Map();
   const mark = () => {
     let best = null, most = 0;
