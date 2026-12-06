@@ -1,6 +1,6 @@
 # Mrinmoy Kumar Das, portfolio
 
-A one-page site for the developer tools I'm building for AI agents. It shows only projects that are original work and still active: [WorldTree](https://github.com/iam-mkd/WorldTree), [RunWeave](https://github.com/iam-mkd/RunWeave) and [ScoutFlow](https://github.com/iam-mkd/ScoutFlow). Practice projects and forks stay on GitHub.
+A one-page site for the developer tools I'm building for AI agents. It shows only projects that are original work and still active: [WorldTree](https://github.com/iam-mkd/WorldTree), [RunWeave](https://github.com/iam-mkd/RunWeave) and [ScoutFlow](https://github.com/iam-mkd/ScoutFlow). Practice projects and forks stay on GitHub. Below the projects it says who I am: an About section, my experience at TCS on Citi's card systems, and the stack I work with.
 
 The page is static HTML (`index.html`) built with Vite. Its design system lives in `public/assets` and comes from the tasteskill design kit (`.agents/skills/design-taste-frontend`).
 
