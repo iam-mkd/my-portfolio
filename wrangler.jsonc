@@ -1,0 +1,14 @@
+// Cloudflare Workers config. It matches what `wrangler deploy` generated for main, and adds the
+// `previews` block that branch previews (`wrangler preview`) need. The site is static: Vite builds it to dist.
+{
+  "name": "my-portfolio",
+  "compatibility_date": "2026-12-01",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "previews": {}
+}
