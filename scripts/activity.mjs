@@ -15,7 +15,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 const OWNER = 'iam-mkd'
-const REPOS = ['WorldTree', 'RunWeave', 'ScoutFlow']
+const REPOS = ['WorldTree', 'RunWeave', 'ScoutFlow', 'AgentScope', 'RaceOrbit']
 const WEEKS = 13
 const ACTIVE_DAYS = 90
 const DAY = 86_400_000

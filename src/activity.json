@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05",
+  "generated": "2026-12-11",
   "weeks": 13,
   "repos": {
     "WorldTree": {
@@ -18,9 +18,9 @@
         0,
         0,
         0,
-        0,
         26,
-        48
+        48,
+        0
       ],
       "recent": [
         {
@@ -86,11 +86,11 @@
         0,
         0,
         0,
-        0,
         2,
         8,
         39,
         2,
+        0,
         0
       ],
       "recent": [
@@ -151,11 +151,11 @@
       "latestTag": null,
       "weekly": [
         0,
-        0,
         4,
         1,
         2,
         3,
+        0,
         0,
         0,
         0,
@@ -204,6 +204,148 @@
         {
           "date": "2026-09-21",
           "subject": "First commit for the AI powered webscraper tool, currently the tool is deterministic"
+        }
+      ]
+    },
+    "AgentScope": {
+      "commits": 39,
+      "first": "2026-12-10",
+      "last": "2026-12-11",
+      "latestTag": null,
+      "weekly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        39
+      ],
+      "recent": [
+        {
+          "date": "2026-12-11",
+          "subject": "docs: re-record demo GIF with working model comparison"
+        },
+        {
+          "date": "2026-12-11",
+          "subject": "fix(eval): record tool calls in model comparison runs"
+        },
+        {
+          "date": "2026-12-11",
+          "subject": "fix: fill run data gaps and document how AgentScope works"
+        },
+        {
+          "date": "2026-12-11",
+          "subject": "fix(ui): browser-check fixes for run, runs and diff pages"
+        },
+        {
+          "date": "2026-12-11",
+          "subject": "chore: [US-026] - trim STATE.md"
+        },
+        {
+          "date": "2026-12-11",
+          "subject": "feat: [US-026] - README and end-to-end smoke test"
+        },
+        {
+          "date": "2026-12-11",
+          "subject": "chore: [US-025] - trim STATE.md"
+        },
+        {
+          "date": "2026-12-11",
+          "subject": "feat: [US-025] - Demo agent with tools and seeded failures"
+        },
+        {
+          "date": "2026-12-11",
+          "subject": "chore: [US-024] - trim STATE.md"
+        },
+        {
+          "date": "2026-12-11",
+          "subject": "feat: [US-024] - Web UI: diff and model comparison views"
+        },
+        {
+          "date": "2026-12-11",
+          "subject": "chore: [US-023] - trim STATE.md"
+        },
+        {
+          "date": "2026-12-11",
+          "subject": "feat: [US-023] - Server-rendered web UI: run list and run detail"
+        }
+      ]
+    },
+    "RaceOrbit": {
+      "commits": 78,
+      "first": "2026-11-30",
+      "last": "2026-12-09",
+      "latestTag": "v0.1.0",
+      "weekly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        31,
+        47
+      ],
+      "recent": [
+        {
+          "date": "2026-12-09",
+          "subject": "Merge pull request #10 from iam-mkd/feat/hero-cut"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Merge pull request #11 from iam-mkd/add-claude-github-actions-1796833500242"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Claude Code Review workflow"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Claude PR Assistant workflow"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Add the hero story comparison screenshot"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Record the v0.1.0 release status in STATE.md"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Add a launch entry for the visual kit's static server"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Fix hero soundtrack levels, gate and credit"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Add the hero cut soundtrack"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Fix shimmer tail click and tighten cue validation"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Add deterministic sound synthesis for the hero cut"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Add the hero sound design and plan"
         }
       ]
     }
